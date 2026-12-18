@@ -1,0 +1,22 @@
+# Explicit local synthetic evaluation only. Supply an isolated database separately.
+cocoflash:
+  catalog:
+    enabled: true
+    source: synthetic
+    tenant-id: 1
+
+yshop:
+  security:
+    mock-enable: false
+logging:
+  level:
+    co.yixiang.yshop.framework.apilog.core.interceptor.ApiAccessLogInterceptor: 'OFF'
+    co.yixiang.yshop.module.infra.dal.mysql: INFO
+    co.yixiang.yshop.module.pay.dal.mysql: INFO
+    co.yixiang.yshop.module.system.dal.mysql: INFO
+    co.yixiang.yshop.module.member.dal.mysql: INFO
+    co.yixiang.yshop.module.order.dal.mysql: INFO
+    co.yixiang.yshop.module.product.dal.mysql: INFO
+    co.yixiang.yshop.module.store.dal.mysql: INFO
+    co.yixiang.yshop.module.shop.dal.mysql: INFO
+    co.yixiang.yshop.module.coupon.dal.mysql: INFO

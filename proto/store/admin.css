@@ -1,0 +1,382 @@
+:root {
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: #222b43;
+  background: #f4f6fa;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button,
+input,
+select {
+  outline-color: #6964d9;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  background: #1e2342;
+  color: #b4bad0;
+  padding: 25px 14px;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: white;
+  padding: 0 10px;
+}
+.brand span {
+  color: #a8a2ff;
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #7e87a7;
+  margin-top: 4px;
+}
+.nav-label {
+  font-size: 11px;
+  color: #757f9e;
+  margin: 38px 12px 10px;
+}
+.sidebar button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 3px 0;
+}
+.sidebar button.active {
+  background: #393d68;
+  color: white;
+}
+.sidebar button span {
+  display: inline-block;
+  width: 26px;
+  color: #aaa8ed;
+}
+.main {
+  min-width: 0;
+}
+.top {
+  height: 66px;
+  background: white;
+  border-bottom: 1px solid #e9ebf1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  color: #8d94a5;
+  font-size: 12px;
+}
+.top b {
+  color: #343c54;
+}
+.body {
+  max-width: 1500px;
+  margin: auto;
+  padding: 28px 32px;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.heading h1 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.heading p,
+.muted {
+  color: #9198a8;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.6;
+}
+.button {
+  border: 1px solid #dfe2ec;
+  background: white;
+  color: #424a61;
+  border-radius: 6px;
+  padding: 9px 14px;
+}
+.button.primary {
+  background: #5c58d8;
+  border-color: #5c58d8;
+  color: white;
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #eceef4;
+  border-radius: 9px;
+  margin: 16px 0;
+}
+.sync {
+  padding: 17px 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.sync-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #eeedfc;
+  display: grid;
+  place-items: center;
+  color: #5c58d8;
+  font-size: 22px;
+}
+.sync-text {
+  flex: 1;
+}
+.sync-text b {
+  display: block;
+  margin-bottom: 4px;
+}
+.warning {
+  color: #b7752d;
+  background: #fff8ed;
+  border: 1px solid #f6e6ce;
+  border-radius: 7px;
+  padding: 11px 14px;
+  font-size: 12px;
+  margin: 0 20px 18px;
+}
+.filters {
+  padding: 18px 20px;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filters label,
+.form label {
+  font-size: 12px;
+  color: #70798e;
+  display: grid;
+  gap: 7px;
+}
+.filters input,
+.filters select,
+.form input,
+.form select {
+  border: 1px solid #dfe3ec;
+  border-radius: 6px;
+  padding: 9px 10px;
+  background: #fff;
+  color: #343c54;
+  min-width: 150px;
+}
+.tablewrap {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 860px;
+  text-align: left;
+}
+th {
+  background: #f8f9fc;
+  color: #8991a3;
+  font-size: 12px;
+  font-weight: 500;
+}
+td,
+th {
+  padding: 14px 18px;
+  border-bottom: 1px solid #eff1f5;
+}
+td {
+  font-size: 13px;
+}
+td b {
+  display: block;
+  margin-bottom: 5px;
+}
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: #eaf7ef;
+  color: #40946a;
+}
+.status.draft {
+  background: #f2f3f6;
+  color: #8a92a1;
+}
+.text {
+  border: 0;
+  background: none;
+  color: #5a55d3;
+  padding: 4px;
+}
+.tablefoot {
+  padding: 16px 20px;
+  color: #9ba1af;
+  font-size: 12px;
+}
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: #1c203c70;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 5;
+}
+.modal {
+  background: #fff;
+  border-radius: 10px;
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 20px 70px #13162c30;
+}
+.modal-head,
+.modal-foot {
+  padding: 19px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+.modal-head h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.modal-foot {
+  border-top: 1px solid #eee;
+  border-bottom: 0;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.form {
+  padding: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.form input,
+.form select {
+  width: 100%;
+  min-width: 0;
+}
+.form .full {
+  grid-column: 1/-1;
+}
+.notice {
+  padding: 12px;
+  background: #f3f2fd;
+  color: #6662ad;
+  font-size: 12px;
+  border-radius: 6px;
+  line-height: 1.6;
+}
+.error {
+  color: #c45252;
+  font-size: 12px;
+}
+.parcel {
+  border-top: 1px solid #eee;
+  padding: 12px 0;
+}
+.empty {
+  text-align: center;
+  color: #98a0af;
+  padding: 40px;
+}
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 20px 8px;
+  }
+  .body {
+    padding: 20px 15px;
+  }
+  .top {
+    padding: 0 16px;
+  }
+  .sync {
+    align-items: flex-start;
+  }
+  .heading {
+    gap: 10px;
+  }
+  .filters input,
+  .filters select {
+    min-width: 120px;
+  }
+}
+
+.sidebar svg,
+.sync-icon svg {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+}
+.goods-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.thumb {
+  display: block;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 6px;
+  background: url("../assets/demo-products.jpg") left top / 200% 200%;
+}
+.thumb.photo-SKU-1002 {
+  background-position: right top;
+}
+.missing {
+  color: #b77a37;
+  font-size: 12px;
+}
+.thumb.no-photo {
+  background: #f0f1f5;
+  color: #9ba1af;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+.thumb.photo-gray {
+  background-position: right top;
+}
+.thumb.photo-brown {
+  background-position: left top;
+}

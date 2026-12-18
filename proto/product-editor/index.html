@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>商品管理 · 演示</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside>
+      <h2>✦ 可可闪电</h2>
+      <small>商城管理 · 本地演示</small>
+      <p>概览</p>
+      <p class="active">▦　商品管理</p>
+      <p>订单管理</p>
+      <p>客户管理</p>
+      <p>门店设置</p>
+    </aside>
+    <main>
+      <header><span>商城中心 / 商品管理</span><span>演示账号　◉</span></header>
+      <div class="content">
+        <div class="title">
+          <div>
+            <h1>商品管理</h1>
+            <p>维护商品展示、价格和销售规格</p>
+          </div>
+          <button class="primary" id="editTop">编辑商品</button>
+        </div>
+        <section>
+          <table>
+            <thead>
+              <tr>
+                <th>商品</th>
+                <th>商品编码</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <img class="tiny" src="../assets/demo-products.jpg" />
+                  晨雾彩色日抛 <small>演示商品</small>
+                </td>
+                <td>DEMO-001</td>
+                <td id="status"></td>
+                <td>
+                  <button class="link" id="edit">编辑</button
+                  ><button class="link" id="listing"></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="editor">
+          <div class="title">
+            <div>
+              <h2>编辑商品</h2>
+              <p>晨雾彩色日抛 · 原始规格与库存来自 ERP</p>
+            </div>
+            <span class="tag">本地演示，不会保存</span>
+          </div>
+          <nav id="tabs">
+            <button data-tab="basic">基础信息</button
+            ><button data-tab="media">图片与资质</button
+            ><button data-tab="spec">销售规格</button
+            ><button data-tab="history">价格与上下架记录</button>
+          </nav>
+          <div id="body"></div>
+        </section>
+        <section>
+          <div class="title">
+            <div>
+              <h2>顾客选择预览</h2>
+              <p>与上方草稿实时联动，仅展示已有 SKU</p>
+            </div>
+            <span class="tag">演示预览</span>
+          </div>
+          <div id="preview"></div>
+        </section>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <div id="dialogBody"></div>
+      <button id="close">关闭</button>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

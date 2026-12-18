@@ -1,0 +1,122 @@
+// All records are synthetic, local examples, not ERP or medical data.
+window.samples = [
+  {
+    id: "A",
+    name: "云柔日抛",
+    category: "日抛",
+    certificate: "本地演示证照（待核验）",
+    registration: { number: "TEST-LOCAL-A", documentUrl: "assets/demo-document.html" },
+    description: "轻盈日常系列 · 演示说明",
+    published: true,
+    dims: ["镜片直径", "花色", "度数", "抛期"],
+    skus: [
+      {
+        id: "TEST-A01",
+        values: ["14.2 mm", "棕色", "0 度", "日抛"],
+        stock: 12,
+        prices: [88, 78, 68],
+      },
+      {
+        id: "TEST-A02",
+        values: ["14.2 mm", "棕色", "200 度", "日抛"],
+        stock: 0,
+        prices: [88, 78, 68],
+      },
+      {
+        id: "TEST-A03",
+        values: ["14.5 mm", "灰色", "0 度", "日抛"],
+        stock: null,
+        prices: [92, null, 72],
+      },
+    ],
+  },
+  {
+    id: "B",
+    name: "微光彩片",
+    category: "月抛",
+    certificate: "本地演示证照（待核验）",
+    description: "柔和色彩系列 · 演示说明",
+    published: true,
+    dims: ["镜片直径", "花色", "抛期"],
+    skus: [
+      {
+        id: "TEST-B01",
+        values: ["14.0 mm", "茶色", "月抛"],
+        stock: 8,
+        prices: [66, 58, 48],
+      },
+      {
+        id: "TEST-B03",
+        values: ["14.0 mm", "蓝色", "月抛"],
+        stock: 3,
+        prices: [66, 58, 48],
+        problem: "缺少包装资料",
+      },
+      {
+        id: "TEST-B02",
+        values: ["14.0 mm", "灰色", "月抛"],
+        stock: 4,
+        prices: [66, 58, 48],
+      },
+    ],
+  },
+  {
+    id: "C",
+    name: "随行护理盒",
+    category: "配件",
+    certificate: "不适用",
+    requiresCertificate: false,
+    description: "日常收纳 · 演示说明",
+    published: true,
+    dims: ["包装"],
+    skus: [
+      { id: "TEST-C01", values: ["单个装"], stock: 16, prices: [18, 15, 12] },
+    ],
+  },
+  {
+    id: "E",
+    name: "日常采购演示",
+    category: "日抛",
+    certificate: "本地演示证照（待核验）",
+    description: "混合规格演示 · 测试价格",
+    published: true,
+    dims: ["花色", "度数"],
+    skus: [
+      {
+        id: "TEST-E01",
+        values: ["棕色", "200 度"],
+        stock: 12,
+        prices: [38, 34, 28],
+      },
+      {
+        id: "TEST-E02",
+        values: ["棕色", "300 度"],
+        stock: 12,
+        prices: [38, 34, 28],
+      },
+      {
+        id: "TEST-E03",
+        values: ["灰色", "0 度"],
+        stock: 12,
+        prices: [42, 37, 32],
+      },
+    ],
+  },
+  {
+    id: "D",
+    name: "待完善示例",
+    category: "日抛",
+    certificate: "",
+    description: "新同步样本 · 待完善",
+    published: false,
+    dims: ["镜片直径", "花色", "度数", "抛期"],
+    skus: [
+      {
+        id: "TEST-D01",
+        values: ["14.2 mm", "棕色", "", "日抛"],
+        stock: null,
+        prices: [null, null, null],
+      },
+    ],
+  },
+];

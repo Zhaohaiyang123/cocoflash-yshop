@@ -1,0 +1,113 @@
+{
+  "pages": [
+    {
+      "path": "pages/menu/menu",
+      "style": {
+        "navigationBarTitleText": "选购",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/order/order",
+      "style": {
+        "navigationBarTitleText": "订单",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages-cocoflash/account",
+      "style": {
+        "navigationBarTitleText": "我的账户"
+      }
+    },
+    {
+      "path": "pages-cocoflash/qualification",
+      "style": {
+        "navigationBarTitleText": "进货资格"
+      }
+    },
+    {
+      "path": "pages-cocoflash/cart",
+      "style": {
+        "navigationBarTitleText": "购物车"
+      }
+    },
+    {
+      "path": "pages-cocoflash/checkout",
+      "style": {
+        "navigationBarTitleText": "结账"
+      }
+    },
+    {
+      "path": "pages-cocoflash/order-detail",
+      "style": {
+        "navigationBarTitleText": "订单详情",
+        "enablePullDownRefresh": true
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages-user",
+      "pages": [
+        {
+          "path": "address/address",
+          "style": {
+            "navigationBarTitleText": "我的地址",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#ffffff"
+          }
+        },
+        {
+          "path": "address/add",
+          "style": {
+            "navigationBarTitleText": "添加地址",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#ffffff"
+          }
+        }
+      ]
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": " ",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#919293",
+    "selectedColor": "#6864b6",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "选购",
+        "iconPath": "static/cocoflash/shop.png",
+        "selectedIconPath": "static/cocoflash/shop-selected.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单",
+        "iconPath": "static/cocoflash/order.png",
+        "selectedIconPath": "static/cocoflash/order-selected.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "static/cocoflash/mine.png",
+        "selectedIconPath": "static/cocoflash/mine-selected.png"
+      }
+    ]
+  },
+  "uniIdRouter": {}
+}

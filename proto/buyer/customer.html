@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>我的进货资格</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body.customer-bg { color: #20253e; background: #f5f6fa; }
+      .mobile { background: #f5f6fa; }
+      .mobile-top, .mobile-card { background: white; }
+      .mobile-card { border-color: #eeeff5; }
+      .brand-mark, .primary { background: #6745d9; border-color: #6745d9; color: white; }
+      .primary:hover:not(:disabled) { background: #5939c5; }
+      .demo-strip, .notice, .status-icon, .pill { background: #f0edff; color: #6745d9; }
+      .notice.warning { background: #fff3e3; color: #986026; }
+      .page-intro p, .status-card p, .small, .muted, .hint-line { color: #687085; }
+      .eyebrow, .text-button, .back { color: #6745d9; }
+      button { color: #20253e; border-color: #eeeff5; }
+      button.primary { color: white; }
+      button:hover:not(:disabled) { background: #f0edff; }
+      input:not([type="checkbox"]), select, textarea { border-color: #eeeff5; color: #20253e; }
+      button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: #6745d9; }
+      .timeline { border-color: #eeeff5; }
+      .timeline-item:before { background: #6745d9; }
+    </style>
+  </head>
+  <body class="customer-bg">
+    <div id="app"></div>
+    <script src="shared.js"></script>
+    <script src="customer.js"></script>
+  </body>
+</html>

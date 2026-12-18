@@ -1,0 +1,17 @@
+spring:
+  main:
+    lazy-initialization: true
+    banner-mode: off
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MYSQL;DATABASE_TO_UPPER=false;NON_KEYWORDS=value;
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      schema-locations: classpath:/sql/create_tables.sql
+mybatis:
+  lazy-initialization: true
+yshop:
+  info:
+    base-package: co.yixiang.yshop.module

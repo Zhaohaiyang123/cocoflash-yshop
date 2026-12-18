@@ -1,0 +1,211 @@
+{
+  "guest": [
+    {
+      "id": 26,
+      "displayName": "云柔日抛",
+      "description": "",
+      "image": "/app-api/product/cocoflash/image/a.jpg",
+      "category": "验收日抛",
+      "categoryId": 12,
+      "sort": 0,
+      "dimensions": [
+        {
+          "key": "diameter",
+          "name": "镜片直径",
+          "unit": "mm"
+        },
+        {
+          "key": "color",
+          "name": "花色",
+          "unit": ""
+        },
+        {
+          "key": "power",
+          "name": "度数",
+          "unit": "度"
+        },
+        {
+          "key": "period",
+          "name": "抛期",
+          "unit": ""
+        },
+        {
+          "key": "colorDiameter",
+          "name": "着色直径",
+          "unit": "mm"
+        },
+        {
+          "key": "packCount",
+          "name": "每盒片数",
+          "unit": "片"
+        }
+      ],
+      "skus": [
+        {
+          "id": 201,
+          "values": {
+            "color": "棕色",
+            "power": "0",
+            "period": "日抛",
+            "diameter": "14.2",
+            "packCount": "10",
+            "colorDiameter": "12.8"
+          },
+          "availableBoxes": 12,
+          "priceFen": 8701,
+          "buyable": true,
+          "reason": ""
+        },
+        {
+          "id": 203,
+          "values": {
+            "color": "灰色",
+            "power": "0",
+            "period": "日抛",
+            "diameter": "14.5",
+            "packCount": "10",
+            "colorDiameter": "13.4"
+          },
+          "availableBoxes": 4,
+          "priceFen": 9104,
+          "buyable": true,
+          "reason": ""
+        },
+        {
+          "id": 213,
+          "values": {
+            "color": "棕色",
+            "power": "0",
+            "period": "日抛",
+            "diameter": "14.2",
+            "packCount": "30",
+            "colorDiameter": "12.8"
+          },
+          "availableBoxes": 6,
+          "priceFen": 12607,
+          "buyable": true,
+          "reason": ""
+        }
+      ],
+      "registration": {
+        "required": true,
+        "number": "SYNTHETIC-CATEGORY-TEST-A",
+        "documentUrl": "/app-api/product/cocoflash/demo-document",
+        "validUntil": "2035-10-01"
+      }
+    },
+    {
+      "id": 27,
+      "displayName": "微光彩片",
+      "description": "",
+      "image": "/app-api/product/cocoflash/image/b.jpg",
+      "category": "月抛",
+      "categoryId": 13,
+      "sort": 0,
+      "dimensions": [
+        {
+          "key": "diameter",
+          "name": "镜片直径",
+          "unit": "mm"
+        },
+        {
+          "key": "color",
+          "name": "花色",
+          "unit": ""
+        },
+        {
+          "key": "period",
+          "name": "抛期",
+          "unit": ""
+        }
+      ],
+      "skus": [
+        {
+          "id": 204,
+          "values": {
+            "color": "茶色",
+            "period": "月抛",
+            "diameter": "14.0"
+          },
+          "availableBoxes": 8,
+          "priceFen": 6602,
+          "buyable": true,
+          "reason": ""
+        }
+      ],
+      "registration": {
+        "required": true,
+        "number": "SYNTHETIC-CATEGORY-TEST-B",
+        "documentUrl": "/app-api/product/cocoflash/demo-document",
+        "validUntil": "2035-10-01"
+      }
+    },
+    {
+      "id": 28,
+      "displayName": "随行护理盒",
+      "description": "",
+      "image": "/app-api/product/cocoflash/image/c.jpg",
+      "category": "全部",
+      "categoryId": 15,
+      "sort": 0,
+      "dimensions": [
+        {
+          "key": "package",
+          "name": "包装",
+          "unit": ""
+        }
+      ],
+      "skus": [
+        {
+          "id": 208,
+          "values": {
+            "package": "单个装"
+          },
+          "availableBoxes": 16,
+          "priceFen": 1803,
+          "buyable": true,
+          "reason": ""
+        }
+      ],
+      "registration": null
+    }
+  ],
+  "guestCategories": [
+    {
+      "id": 14,
+      "name": "配件",
+      "sort": 0,
+      "filters": [
+        "package"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "全部",
+      "sort": 2,
+      "filters": [
+        "power"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "验收日抛",
+      "sort": 4,
+      "filters": [
+        "diameter",
+        "colorDiameter",
+        "packCount"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "月抛",
+      "sort": 9,
+      "filters": [
+        "diameter",
+        "color",
+        "period"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1265 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" version="32.7.4" compressed="false">
+  <diagram id="search" name="查一笔订单">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="7">
+          <mxGeometry x="10" y="156" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="8" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="9" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="交易查询  /  查一笔订单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="查一笔订单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="134" width="920" height="185" as="geometry" />
+        </mxCell>
+        <mxCell value="查单号码" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="145" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="号码类型" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="18">
+          <mxGeometry x="224" y="194" width="190" height="25" as="geometry" />
+        </mxCell>
+        <mxCell value="输入完整号码" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="19">
+          <mxGeometry x="418" y="194" width="514" height="25" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=7;fillColor=#F3F6F5;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="20">
+          <mxGeometry x="224" y="226" width="183" height="43" as="geometry" />
+        </mxCell>
+        <mxCell value="商城单号　⌄" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="21">
+          <mxGeometry x="237" y="229" width="162" height="34" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=7;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="22">
+          <mxGeometry x="417" y="226" width="492" height="43" as="geometry" />
+        </mxCell>
+        <mxCell value="2131000000000000021" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=16;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="23">
+          <mxGeometry x="433" y="229" width="462" height="34" as="geometry" />
+        </mxCell>
+        <object id="24" label="查订单" link="data:page/id,order">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="933" y="227" width="158" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="支持商城单号、吉客云销售单号、微信支付交易号、快递运单号。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="25">
+          <mxGeometry x="224" y="275" width="854" height="35" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="26">
+          <mxGeometry x="201" y="341" width="920" height="193" as="geometry" />
+        </mxCell>
+        <mxCell value="查到的订单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="27">
+          <mxGeometry x="222" y="352" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="商城单号" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="28">
+          <mxGeometry x="224" y="394" width="267" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="客户" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="29">
+          <mxGeometry x="501" y="394" width="157" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="实付" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="30">
+          <mxGeometry x="668" y="394" width="126" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="进度" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="31">
+          <mxGeometry x="804" y="394" width="278" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="32">
+          <mxGeometry x="224" y="427" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="2131000000000000021" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="33">
+          <mxGeometry x="224" y="430" width="267" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="零售会员 021" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="34">
+          <mxGeometry x="501" y="430" width="157" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="¥308.00" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="35">
+          <mxGeometry x="668" y="430" width="126" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="已发出 2 / 3 盒" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="36">
+          <mxGeometry x="804" y="430" width="278" height="38" as="geometry" />
+        </mxCell>
+        <object id="37" label="打开原单" link="data:page/id,order">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="914" y="471" width="178" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="38" label="查商品批号" link="data:page/id,lot">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="145" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="39" label="看对账差异" link="data:page/id,exceptions">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="391" y="640" width="145" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="order" name="订单与来源记录">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="7">
+          <mxGeometry x="10" y="156" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="8" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="9" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="交易查询  /  订单与来源记录" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="订单与来源记录" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="133" width="920" height="235" as="geometry" />
+        </mxCell>
+        <mxCell value="原始号码" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="144" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="商城单号" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="18">
+          <mxGeometry x="224" y="181" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="2131000000000000021" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="19">
+          <mxGeometry x="378" y="181" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="订单状态" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="current-state-title">
+          <mxGeometry x="224" y="217" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="已发出 2 / 3 盒" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="current-state-value">
+          <mxGeometry x="378" y="217" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="吉客云销售单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="20">
+          <mxGeometry x="224" y="251" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="销售单 JY-TEST-021" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="21">
+          <mxGeometry x="378" y="251" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="微信支付交易" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="22">
+          <mxGeometry x="224" y="289" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="模拟账单 WX-TEST-021，已收 ¥308.00" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="23">
+          <mxGeometry x="378" y="289" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="当前运单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="24">
+          <mxGeometry x="224" y="327" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="CF-TEST-021-A　｜　另有 1 盒待发" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="25">
+          <mxGeometry x="378" y="327" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="26">
+          <mxGeometry x="201" y="390" width="920" height="180" as="geometry" />
+        </mxCell>
+        <mxCell value="分开核对时间" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="27">
+          <mxGeometry x="222" y="401" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="动作" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="28">
+          <mxGeometry x="224" y="441" width="138" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="顾客发起" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="29">
+          <mxGeometry x="372" y="441" width="214" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="来源确认" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="30">
+          <mxGeometry x="596" y="441" width="230" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="商城收到" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="31">
+          <mxGeometry x="836" y="441" width="246" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="32">
+          <mxGeometry x="224" y="474" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="付款" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="33">
+          <mxGeometry x="224" y="477" width="138" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="12/05 10:00:02" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="34">
+          <mxGeometry x="372" y="477" width="214" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="12/05 10:00:04" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="35">
+          <mxGeometry x="596" y="477" width="230" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="12/05 10:00:05" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="36">
+          <mxGeometry x="836" y="477" width="246" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="37">
+          <mxGeometry x="224" y="519" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="第一包发出" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="38">
+          <mxGeometry x="224" y="522" width="138" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="—" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="39">
+          <mxGeometry x="372" y="522" width="214" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="12/05 14:18:09" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="40">
+          <mxGeometry x="596" y="522" width="230" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="12/05 14:20:01" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="41">
+          <mxGeometry x="836" y="522" width="246" height="38" as="geometry" />
+        </mxCell>
+        <object id="42" label="查看包裹" link="data:page/id,parcels">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="145" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="43" label="处理记录" link="data:page/id,history">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="389" y="640" width="145" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="44" label="返回查单" link="data:page/id,search">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="parcels" name="这张原单的包裹">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="7">
+          <mxGeometry x="10" y="156" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="8" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="9" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="交易查询  /  这张原单的包裹" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="这张原单的包裹" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#E4F3ED;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="132" width="920" height="74" as="geometry" />
+        </mxCell>
+        <mxCell value="已发出 2 盒，还有 1 盒待发" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="219" y="140" width="865" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="仓库已打印的下一张面单，只在仓库确认出库后计入发货。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="18">
+          <mxGeometry x="219" y="168" width="865" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="19">
+          <mxGeometry x="201" y="224" width="920" height="263" as="geometry" />
+        </mxCell>
+        <mxCell value="快递与货品" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="20">
+          <mxGeometry x="222" y="235" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="实际运单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="21">
+          <mxGeometry x="224" y="276" width="219" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="原单商品" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="22">
+          <mxGeometry x="453" y="276" width="225" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="盒数和批号" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="23">
+          <mxGeometry x="688" y="276" width="193" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="快递进度" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="24">
+          <mxGeometry x="891" y="276" width="191" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="25">
+          <mxGeometry x="224" y="309" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="CF-TEST-021-A" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="26">
+          <mxGeometry x="224" y="312" width="219" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="云柔日抛 · 棕色 0 度" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="27">
+          <mxGeometry x="453" y="312" width="225" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="1 盒 / A-1205" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="28">
+          <mxGeometry x="688" y="312" width="193" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="已签收 12/06" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="29">
+          <mxGeometry x="891" y="312" width="191" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="30">
+          <mxGeometry x="224" y="354" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="CF-TEST-021-A" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="31">
+          <mxGeometry x="224" y="357" width="219" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="云柔日抛 · 灰色 200 度" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="32">
+          <mxGeometry x="453" y="357" width="225" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="1 盒 / B-1205" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="33">
+          <mxGeometry x="688" y="357" width="193" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="已签收 12/06" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="34">
+          <mxGeometry x="891" y="357" width="191" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="35">
+          <mxGeometry x="224" y="399" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="待发" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="36">
+          <mxGeometry x="224" y="402" width="219" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="云柔日抛 · 棕色 0 度" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="37">
+          <mxGeometry x="453" y="402" width="225" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="1 盒" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="38">
+          <mxGeometry x="688" y="402" width="193" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="尚无实际运单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="39">
+          <mxGeometry x="891" y="402" width="191" height="38" as="geometry" />
+        </mxCell>
+        <object id="40" label="按批号找顾客" link="data:page/id,lot">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="174" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="41" label="返回原单" link="data:page/id,order">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="lot" name="按批号找顾客和运单">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <object id="7" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="8">
+          <mxGeometry x="10" y="199" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="9" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="批号追溯  /  按批号找顾客和运单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="按批号找顾客和运单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="132" width="920" height="129" as="geometry" />
+        </mxCell>
+        <mxCell value="商品批号" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="143" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=7;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="18">
+          <mxGeometry x="225" y="189" width="545" height="42" as="geometry" />
+        </mxCell>
+        <mxCell value="A-1205" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=16;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="19">
+          <mxGeometry x="240" y="191" width="507" height="37" as="geometry" />
+        </mxCell>
+        <object id="20" label="查批号" link="data:page/id,lot">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="792" y="190" width="133" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="21">
+          <mxGeometry x="201" y="283" width="920" height="250" as="geometry" />
+        </mxCell>
+        <mxCell value="找到 2 笔订单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="22">
+          <mxGeometry x="222" y="294" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="买家" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="23">
+          <mxGeometry x="224" y="338" width="132" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="商城单号" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="24">
+          <mxGeometry x="366" y="338" width="244" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="实际运单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="25">
+          <mxGeometry x="620" y="338" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="盒数" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="26">
+          <mxGeometry x="880" y="338" width="202" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="27">
+          <mxGeometry x="224" y="371" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="会员 021" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="28">
+          <mxGeometry x="224" y="374" width="132" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="2131000000000000021" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="29">
+          <mxGeometry x="366" y="374" width="244" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="CF-TEST-021-A" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="30">
+          <mxGeometry x="620" y="374" width="250" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="1 盒" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="31">
+          <mxGeometry x="880" y="374" width="202" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="32">
+          <mxGeometry x="224" y="416" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="门店 026" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="33">
+          <mxGeometry x="224" y="419" width="132" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="2131000000000000026" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="34">
+          <mxGeometry x="366" y="419" width="244" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="CF-TEST-026-B" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="35">
+          <mxGeometry x="620" y="419" width="250" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="2 盒" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="36">
+          <mxGeometry x="880" y="419" width="202" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="只显示能与原销售单明细核对的包裹。记录欠缺时标出需补查的原单。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="37">
+          <mxGeometry x="224" y="475" width="854" height="35" as="geometry" />
+        </mxCell>
+        <object id="38" label="查看第一张原单" link="data:page/id,order">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="172" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="39" label="返回查单" link="data:page/id,search">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="exceptions" name="待核对的差异">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <object id="7" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="8" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="9">
+          <mxGeometry x="10" y="242" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="对账差异  /  待核对的差异" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="待核对的差异" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="137" width="920" height="331" as="geometry" />
+        </mxCell>
+        <mxCell value="待处理　3 笔" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="148" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="差异" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="18">
+          <mxGeometry x="224" y="197" width="235" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="商城单号" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="19">
+          <mxGeometry x="469" y="197" width="249" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="对应来源" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="20">
+          <mxGeometry x="728" y="197" width="204" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="处理人" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="21">
+          <mxGeometry x="942" y="197" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="22">
+          <mxGeometry x="224" y="230" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="收款相差 ¥8.00" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="23">
+          <mxGeometry x="224" y="233" width="235" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="2131000000000000031" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="24">
+          <mxGeometry x="469" y="233" width="249" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="微信支付账单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="25">
+          <mxGeometry x="728" y="233" width="204" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="财务甲" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="26">
+          <mxGeometry x="942" y="233" width="140" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="27">
+          <mxGeometry x="224" y="275" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="¥56.00 退款待确认" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="28">
+          <mxGeometry x="224" y="278" width="235" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="2131000000000000046" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="29">
+          <mxGeometry x="469" y="278" width="249" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="微信退款记录" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="30">
+          <mxGeometry x="728" y="278" width="204" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="财务乙" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="31">
+          <mxGeometry x="942" y="278" width="140" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="32">
+          <mxGeometry x="224" y="320" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="已收款，未确认交仓" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="33">
+          <mxGeometry x="224" y="323" width="235" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="2131000000000000057" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="34">
+          <mxGeometry x="469" y="323" width="249" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="吉客云原销售单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="35">
+          <mxGeometry x="728" y="323" width="204" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="运营丙" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="36">
+          <mxGeometry x="942" y="323" width="140" height="38" as="geometry" />
+        </mxCell>
+        <object id="37" label="核对收款" link="data:page/id,cash">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="408" width="184" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="38" label="核对退款" link="data:page/id,refund">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="424" y="408" width="184" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="39" label="核对交仓" link="data:page/id,handoff">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="624" y="408" width="184" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#E4F3ED;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="40">
+          <mxGeometry x="201" y="493" width="920" height="74" as="geometry" />
+        </mxCell>
+        <mxCell value="资金和发货分别核实" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="41">
+          <mxGeometry x="219" y="501" width="865" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="财务看微信账单。发货差异由运营查询原销售单。两边都保留来源时间和核对记录。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="42">
+          <mxGeometry x="219" y="529" width="865" height="27" as="geometry" />
+        </mxCell>
+        <object id="43" label="查处理记录" link="data:page/id,history">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cash" name="核对收款差额">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <object id="7" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="8" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="9">
+          <mxGeometry x="10" y="242" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="对账差异  /  核对收款差额" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="核对收款差额" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="136" width="920" height="230" as="geometry" />
+        </mxCell>
+        <mxCell value="商城单号 2131000000000000031" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="147" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="应收金额" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="18">
+          <mxGeometry x="224" y="186" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="¥308.00" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="19">
+          <mxGeometry x="378" y="186" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="微信账单实收" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="20">
+          <mxGeometry x="224" y="224" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="¥308.00 · WX-TEST-031" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="21">
+          <mxGeometry x="378" y="224" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="商城收款记录" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="22">
+          <mxGeometry x="224" y="262" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="¥300.00" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="23">
+          <mxGeometry x="378" y="262" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="差额及负责人" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="24">
+          <mxGeometry x="224" y="300" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="¥8.00 · 财务甲" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="25">
+          <mxGeometry x="378" y="300" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#FEF3DD;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="26">
+          <mxGeometry x="201" y="393" width="920" height="74" as="geometry" />
+        </mxCell>
+        <mxCell value="复核原交易和金额" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="27">
+          <mxGeometry x="219" y="401" width="865" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="先查原交易、商户与付款时间。金额未核清时保持待处理。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="28">
+          <mxGeometry x="219" y="429" width="865" height="27" as="geometry" />
+        </mxCell>
+        <object id="29" label="按原交易补查" link="data:page/id,retry">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="182" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="30" label="返回差异" link="data:page/id,exceptions">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="refund" name="核对一笔退款">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <object id="7" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="8" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="9">
+          <mxGeometry x="10" y="242" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="对账差异  /  核对一笔退款" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="核对一笔退款" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="136" width="920" height="234" as="geometry" />
+        </mxCell>
+        <mxCell value="商城单号 2131000000000000046" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="147" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="售后单号" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="18">
+          <mxGeometry x="224" y="188" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="AS-TEST-046" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="19">
+          <mxGeometry x="378" y="188" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="原退款号" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="20">
+          <mxGeometry x="224" y="226" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="RF-TEST-046" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="21">
+          <mxGeometry x="378" y="226" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="商户退款账单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="22">
+          <mxGeometry x="224" y="264" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="成功 ¥56.00" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="23">
+          <mxGeometry x="378" y="264" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="商城的退款记录" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="24">
+          <mxGeometry x="224" y="302" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="等待回读 · 财务乙" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="25">
+          <mxGeometry x="378" y="302" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#E4F3ED;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="26">
+          <mxGeometry x="201" y="396" width="920" height="74" as="geometry" />
+        </mxCell>
+        <mxCell value="用同一个退款号读取结果" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="27">
+          <mxGeometry x="219" y="404" width="865" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="普通退货的仓库收货和验货结果另列。资金已退也要保留物流与入库的真实进度。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="28">
+          <mxGeometry x="219" y="432" width="865" height="27" as="geometry" />
+        </mxCell>
+        <object id="29" label="按原退款号补查" link="data:page/id,retry">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="182" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="30" label="返回差异" link="data:page/id,exceptions">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="handoff" name="核对原销售单交仓">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <object id="7" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="8" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="9">
+          <mxGeometry x="10" y="242" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="对账差异  /  核对原销售单交仓" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="核对原销售单交仓" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="136" width="920" height="252" as="geometry" />
+        </mxCell>
+        <mxCell value="商城单号 2131000000000000057" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="147" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="微信收款" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="18">
+          <mxGeometry x="224" y="184" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="已收 ¥66.00" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="19">
+          <mxGeometry x="378" y="184" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="原销售单" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="20">
+          <mxGeometry x="224" y="222" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="JY-TEST-057" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="21">
+          <mxGeometry x="378" y="222" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="仓库回执" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="22">
+          <mxGeometry x="224" y="260" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="上次查询未取得完整结果" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="23">
+          <mxGeometry x="378" y="260" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="跟进人" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="24">
+          <mxGeometry x="224" y="298" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="运营丙" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="25">
+          <mxGeometry x="378" y="298" width="692" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#FEF3DD;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="26">
+          <mxGeometry x="201" y="414" width="920" height="74" as="geometry" />
+        </mxCell>
+        <mxCell value="先查仓库是否已受理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="27">
+          <mxGeometry x="219" y="422" width="865" height="27" as="geometry" />
+        </mxCell>
+        <mxCell value="如果已有有效作业，保留该作业并回填回执。仍无确定结果时继续保留原号。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="28">
+          <mxGeometry x="219" y="450" width="865" height="27" as="geometry" />
+        </mxCell>
+        <object id="29" label="查询同一销售单" link="data:page/id,retry">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="186" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="30" label="返回差异" link="data:page/id,exceptions">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="retry" name="留下补查原因">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <object id="7" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="8" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="9">
+          <mxGeometry x="10" y="242" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="10" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="对账差异  /  留下补查原因" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="留下补查原因" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="136" width="920" height="292" as="geometry" />
+        </mxCell>
+        <mxCell value="按原号重新核对" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="147" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="处理原因" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="18">
+          <mxGeometry x="224" y="198" width="820" height="32" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="19">
+          <mxGeometry x="224" y="239" width="845" height="85" as="geometry" />
+        </mxCell>
+        <mxCell value="例如　已查看账单，请回读这一笔原交易。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="20">
+          <mxGeometry x="240" y="247" width="804" height="60" as="geometry" />
+        </mxCell>
+        <mxCell value="系统记录处理人、时间和对应的原单。已有结果可以直接回读。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="21">
+          <mxGeometry x="224" y="348" width="854" height="35" as="geometry" />
+        </mxCell>
+        <object id="22" label="取消并返回" link="data:page/id,exceptions">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="162" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="23" label="确认补查" link="data:page/id,history">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="history" name="处理记录">
+    <mxGraphModel grid="1" gridSize="4" guides="1" page="1" pageScale="1" pageWidth="1152" pageHeight="720" background="#F3F6F5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F3F6F5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="2">
+          <mxGeometry x="0" y="0" width="1152" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#173E3A;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="3">
+          <mxGeometry x="0" y="0" width="172" height="720" as="geometry" />
+        </mxCell>
+        <mxCell value="CocoFlash" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=22;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1" id="4">
+          <mxGeometry x="20" y="23" width="134" height="26" as="geometry" />
+        </mxCell>
+        <mxCell value="商城管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#BCD8CF;" vertex="1" parent="1" id="5">
+          <mxGeometry x="20" y="52" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell value="商品管理" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1" id="6">
+          <mxGeometry x="24" y="117" width="123" height="27" as="geometry" />
+        </mxCell>
+        <object id="7" label="交易查询" link="data:page/id,search">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="160" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="8" label="批号追溯" link="data:page/id,lot">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="203" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="9" label="对账差异" link="data:page/id,exceptions">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=0;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="246" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#315F58;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="10">
+          <mxGeometry x="10" y="285" width="151" height="36" as="geometry" />
+        </mxCell>
+        <object id="11" label="处理记录" link="data:page/id,history">
+          <mxCell style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=15;fontStyle=1;fontColor=#E4F3ED;" vertex="1" parent="1">
+            <mxGeometry x="24" y="289" width="123" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="12">
+          <mxGeometry x="172" y="0" width="980" height="56" as="geometry" />
+        </mxCell>
+        <mxCell value="处理记录  /  处理记录" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="13">
+          <mxGeometry x="200" y="16" width="688" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="本机演示店　·　工作人员" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="14">
+          <mxGeometry x="936" y="16" width="186" height="22" as="geometry" />
+        </mxCell>
+        <mxCell value="处理记录" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="15">
+          <mxGeometry x="202" y="76" width="850" height="45" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=1;absoluteArcSize=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#D7E4E0;strokeWidth=1;" vertex="1" parent="1" id="16">
+          <mxGeometry x="201" y="136" width="920" height="327" as="geometry" />
+        </mxCell>
+        <mxCell value="同原号操作" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#263638;" vertex="1" parent="1" id="17">
+          <mxGeometry x="222" y="147" width="878" height="31" as="geometry" />
+        </mxCell>
+        <mxCell value="时间" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="18">
+          <mxGeometry x="224" y="193" width="172" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="处理人" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="19">
+          <mxGeometry x="406" y="193" width="108" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="来源和动作" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="20">
+          <mxGeometry x="524" y="193" width="292" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="结果" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=13;fontStyle=1;fontColor=#506864;" vertex="1" parent="1" id="21">
+          <mxGeometry x="826" y="193" width="256" height="30" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="22">
+          <mxGeometry x="224" y="226" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="12/08 09:32" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="23">
+          <mxGeometry x="224" y="229" width="172" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="财务乙" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="24">
+          <mxGeometry x="406" y="229" width="108" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="RF-TEST-046 · 回读" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="25">
+          <mxGeometry x="524" y="229" width="292" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="已核对 ¥56.00" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="26">
+          <mxGeometry x="826" y="229" width="256" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="27">
+          <mxGeometry x="224" y="271" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="12/08 09:29" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="28">
+          <mxGeometry x="224" y="274" width="172" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="运营丙" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="29">
+          <mxGeometry x="406" y="274" width="108" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="JY-TEST-057 · 查交仓" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="30">
+          <mxGeometry x="524" y="274" width="292" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="待来源确认" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="31">
+          <mxGeometry x="826" y="274" width="256" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#D7E4E0;strokeColor=none;strokeWidth=1;" vertex="1" parent="1" id="32">
+          <mxGeometry x="224" y="316" width="868" height="1" as="geometry" />
+        </mxCell>
+        <mxCell value="12/08 09:26" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="33">
+          <mxGeometry x="224" y="319" width="172" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="财务甲" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="34">
+          <mxGeometry x="406" y="319" width="108" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="WX-TEST-031 · 核账" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="35">
+          <mxGeometry x="524" y="319" width="292" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="金额仍有差异" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#263638;" vertex="1" parent="1" id="36">
+          <mxGeometry x="826" y="319" width="256" height="38" as="geometry" />
+        </mxCell>
+        <mxCell value="可为未解决项补充处理结果。微信账单的收退款时间和仓库状态始终保留原记录。" style="text;html=1;whiteSpace=wrap;overflow=hidden;spacing=0;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=PingFang SC;fontSize=14;fontStyle=0;fontColor=#506864;" vertex="1" parent="1" id="37">
+          <mxGeometry x="224" y="416" width="854" height="35" as="geometry" />
+        </mxCell>
+        <object id="38" label="回到原单查找" link="data:page/id,search">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#D7E4E0;fontSize=15;fontStyle=1;fontColor=#19695B;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="224" y="640" width="170" height="39" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="39" label="查看待核事项" link="data:page/id,exceptions">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=10;html=0;align=center;verticalAlign=middle;fillColor=#19695B;strokeColor=#19695B;fontSize=15;fontStyle=1;fontColor=#FFFFFF;fontFamily=PingFang SC;" vertex="1" parent="1">
+            <mxGeometry x="928" y="640" width="165" height="39" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

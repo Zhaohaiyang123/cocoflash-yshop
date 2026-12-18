@@ -1,0 +1,44 @@
+async page => {
+ const base=process.env.STAFF_FIXTURE_BASE || 'http://127.0.0.1:5517', prefix='/admin-api/order/cocoflash/desk/';
+ let queryAllowed=true, orderReply='failure', issueReply='failure'; const calls=[], errors=[];
+ const menu=[{id:7,parentId:0,name:'商城',path:'/ops',visible:true,children:[{id:8,parentId:7,name:'交易查询',path:'desk',component:'mall/order/cocoflash/desk/index',componentName:'CocoflashTransactionDesk',visible:true,keepAlive:true}]}];
+ const fixture={orderNo:'LOCAL-1',state:'PAID_WAIT_WAREHOUSE',role:'RETAIL',totalFen:1000,originalRead:'COMPLETE',supplierRead:'READ',supplier:{supplierSaleId:'SYN-1',state:'WAREHOUSE_CONFIRMED'},merchantRead:'READ',merchant:{state:'UNPAID',amountFen:1000},refundRead:'READ',refunds:[],warehouseJob:'JOB-1',shipment:{orderedBoxes:1,shippedBoxes:null,outstandingBoxes:null,packages:[],incompleteReason:'MISSING_LOT'},lines:[]};
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',async route=>{
+   const req=route.request(),u=new URL(req.url()),p=u.pathname;
+   if(u.origin!==base)return route.abort();
+   if(!p.startsWith('/admin-api/'))return route.continue();
+   calls.push(p);const ok=data=>route.fulfill({json:{code:0,data}}),err=code=>route.fulfill({json:{code,msg:'synthetic error'}});
+   if(p.endsWith('/get-permission-info'))return ok({permissions:queryAllowed?['order:store-order:query']:[],menus:menu,roles:['staff'],user:{id:1,nickname:'员工',avatar:''}});
+   if(p.endsWith('/dict-data/simple-list'))return ok([]);
+   if(p===prefix+'orders')return orderReply==='failure'?err(500):orderReply==='denied'?err(403):ok({items:orderReply==='empty'?[]:[fixture],total:orderReply==='empty'?0:1});
+   if(p===prefix+'operations/exceptions')return issueReply==='failure'?err(500):issueReply==='denied'?err(403):ok([]);
+   if(p===prefix+'audit')return ok([]);
+   return ok([]);
+ });
+ await page.addInitScript(()=>{let now=Date.now();localStorage.setItem('ACCESS_TOKEN',JSON.stringify({c:now,e:now+600000,v:JSON.stringify('fixture-token')}))});
+ const assert=(condition,message)=>{if(!condition)throw Error(message)};
+ await page.goto(base+'/ops/desk');
+ await page.getByText('订单暂时无法读取，请重试。').waitFor({timeout:60000});
+ await page.getByText('差异暂时无法读取，请重试。').waitFor();
+ assert(await page.getByText('没有找到订单').count()===0,'order failure must not look empty');
+ assert(await page.getByText('暂无交仓差异').count()===0,'issue failure must not look empty');
+ orderReply='data';issueReply='empty';
+ await page.locator('.el-alert').filter({hasText:'订单暂时无法读取'}).getByRole('button',{name:'重试'}).click();
+ await page.locator('.el-alert').filter({hasText:'差异暂时无法读取'}).getByRole('button',{name:'重试'}).click();
+ await page.getByText('LOCAL-1',{exact:true}).first().waitFor();
+ await page.getByText('暂无交仓差异').waitFor();
+ await page.getByRole('button',{name:'查看原单'}).click();
+ await page.getByText(/仓库已接收，发货待核实/).waitFor();
+ await page.getByText(/尚未付款/).waitFor();
+ assert(!(await page.locator('.el-drawer').innerText()).includes('WAREHOUSE_CONFIRMED'),'native code leaked');
+ assert(!(await page.locator('.el-drawer').innerText()).includes('已发 1'),'warehouse handoff is not shipment');
+ orderReply='denied';issueReply='denied';await page.reload();
+ await page.getByText('当前账号没有订单查询权限，请联系管理员。').waitFor();
+ await page.getByText('当前账号没有查看差异的权限，请联系管理员。').waitFor();
+ queryAllowed=false;calls.length=0;await page.evaluate(()=>{localStorage.removeItem('user');localStorage.removeItem('roleRouters')});await page.reload();
+ await page.getByText('当前账号没有订单查询权限，请联系管理员。').waitFor();
+ assert(!calls.includes(prefix+'orders')&&!calls.includes(prefix+'operations/exceptions'),'missing permission must not request protected endpoints');
+ assert(errors.length===0,'uncaught page errors: '+errors.join(', '));
+ return {passed:9,total:9};
+}

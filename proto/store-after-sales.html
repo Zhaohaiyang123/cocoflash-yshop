@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可可闪电 · 商城售后原型</title>
+<style>
+:root{font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#212b47;background:#f4f5fa;--brand:#564eb0;--gray:#647087;--line:#e4e7ee}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}header,.line,.actions,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:#202740;color:#fff;padding:13px 26px}header strong{letter-spacing:.03em}header small{color:#dddff5}button,select,input,textarea{font:inherit;padding:7px 13px;border:1px solid #d6dae5;color:inherit;border-radius:6px;background:white}button{cursor:pointer}button:focus-visible,button:hover{outline:2px solid #afa8ed;outline-offset:1px}.primary{color:white;background:var(--brand);border-color:var(--brand)}button:disabled{opacity:.55;cursor:default}button.link{border:0;background:none;padding:0;color:#5146be}nav{display:flex;gap:16px;flex-wrap:wrap;padding:18px 0}main{max-width:1420px;margin:auto;padding:0 24px 28px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 378px;gap:20px;align-items:start}
+article,.panel,.card{background:white;border:1px solid var(--line);border-radius:10px;padding:23px}h1{font-size:23px}h2{font-size:18px;margin-bottom:8px}h3{font-size:15px;margin:12px 0 5px}.sub,small,dt{color:var(--gray)}.filters{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}.filters input{min-width:190px;flex:1}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid var(--line)}th{background:#f5f6fb;color:#5c6880}tr.active{background:#f3f1ff}td small{display:block}.tag{color:#5c4eaf;background:#eeeaff;border-radius:5px;padding:4px 8px;font-size:12px;white-space:nowrap}.money{font-variant-numeric:tabular-nums;font-weight:650}.panel{margin:23px 0 0;border-left:4px solid #7266ce;border-radius:6px}dl{margin:14px 0;display:grid;grid-template-columns:100px minmax(0,1fr) 100px minmax(0,1fr);gap:8px}dd{margin:0;overflow-wrap:anywhere}textarea{display:block;width:100%;resize:vertical;margin:8px 0 14px}.form{border-top:1px solid var(--line);padding-top:10px}.actions{justify-content:flex-end;flex-wrap:wrap;margin-top:12px}.note{background:#fff7e8;border:1px solid #f4e1c3;padding:10px 14px;color:#81520c;border-radius:6px;margin:14px 0}.audit{font-size:13px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--gray)}.phone{background:#f6f6fe;border-radius:22px;border:1px solid #ddddef;padding:16px}.phone h2{margin:6px 0 17px}.phone .line h2{margin:0}.phone .card{padding:16px;border:0;margin-top:12px;border-radius:14px}.phone .line{align-items:baseline}.phone button{width:100%;margin-top:12px;border-radius:10px}.phone .large{display:block;font-size:20px;font-weight:650;margin:9px 0;color:var(--brand)}.chip{border-radius:12px;background:#f4f3fd;color:#534aab;padding:10px;margin:14px 0;font-size:13px}.dim{color:var(--gray);font-size:13px}.tray{overflow:auto}.mobile-title{font-size:13px;color:#6c7494}dialog{border:none;border-radius:14px;padding:26px;width:min(410px,92vw)}dialog::backdrop{background:#15213b55}[hidden]{display:none!important}
+@media(max-width:1080px){.grid{grid-template-columns:100%}.phone{max-width:390px}main{padding:0 14px 20px}}@media(max-width:650px){header{padding:12px 16px}.panel,article{padding:13px}dl{grid-template-columns:90px 1fr}.line{flex-wrap:wrap}main{padding:0 9px 18px}nav{gap:8px}select{max-width:100%}.actions{gap:8px}header small{display:none}}
+</style></head>
+<body>
+<header><strong>cocoflash　可可闪电</strong><small>可编辑原型 · 仅使用示例数据 · 不连接支付和仓库</small></header>
+<main>
+<nav aria-label="切换原型">
+<label>查看阶段　<select id="stage"><option value="review">待客服审核</option><option value="ready">只退款已通过</option><option value="return">等待寄回及验收</option><option value="corrected">实收已更正，重新确认</option><option value="pending">退款结果待核实</option><option value="done">模拟退款已确认</option><option value="decline">申请未通过</option><option value="uncertain">提交结果待确认</option></select></label>
+<label>客服权限　<select id="role"><option value="all">查看、审核和退款</option><option value="review">查看和审核</option><option value="read">仅查看</option><option value="refund">查看和退款</option></select></label>
+</nav>
+<div class="grid">
+<article>
+<div class="line"><h1>售后管理</h1><span class="tag">本机模拟付款</span></div>
+<p class="sub">核对顾客申请、处理退货和退款。审核与退款分别记录。</p>
+<div class="filters"><select aria-label="进度"><option>全部进度</option><option>待客服审核</option><option>待退款</option></select><input placeholder="完整商城单号或售后号" aria-label="号码"><button class="primary">查询</button><button id="reset">重置</button></div>
+<div class="tray"><table><thead><tr><th>售后号 / 商城单号</th><th>申请类型 / 原因</th><th>申请金额</th><th>进度</th><th>申请时间</th><th>操作</th></tr></thead><tbody>
+<tr class="active"><td>SH-001<small>CF-1001</small></td><td><span id="remedy">只退款</span><small>商品破损</small></td><td class="money">¥18.00</td><td><span class="tag" data-state></span></td><td>12-14 10:21</td><td><button class="link" id="open">查看详情</button></td></tr>
+<tr><td>SH-002<small>CF-1002</small></td><td>退货退款<small>质量问题</small></td><td class="money">¥36.00</td><td>等待仓库验收</td><td>12-14 09:57</td><td>查看详情</td></tr></tbody></table></div>
+<div class="panel" id="detail">
+<div class="line"><h2>售后详情 · SH-001</h2><span class="tag" data-state></span></div>
+<dl><dt>商城单号</dt><dd>CF-1001</dd><dt>原单实付</dt><dd>¥26.00</dd><dt>申请明细</dt><dd>棉布收纳袋 · 米白</dd><dt>盒数 / 单价</dt><dd>1 盒 × ¥18.00</dd><dt>顾客说明</dt><dd>收到时包装破损</dd><dt>本次申请上限</dt><dd class="money">¥18.00</dd></dl>
+<div id="review" class="form"><h3>处理申请</h3>
+<label>核准金额（元） <input value="18.00" size="9" inputmode="decimal"></label>
+<label><textarea placeholder="填写给顾客的处理说明（必填）" rows="2"></textarea></label>
+<div class="actions"><button data-go="decline">拒绝申请</button><button id="askReturn">同意退货退款</button><button data-go="ready" class="primary">同意只退款</button></div></div>
+<p class="note" id="notice"></p>
+<dl id="correctedReceipt" hidden><dt>历史记录</dt><dd>10:28　实收 1 盒 · ¥17.00，仅供查账</dd><dt>当前有效</dt><dd>10:32　重新验收 1 盒 · ¥18.00</dd></dl>
+<details id="discrepancy" hidden><summary>实收有差异时 · 核对退件</summary>
+<p>仅展示仓库已登记的明细，不能改库存。收货记录变化后需重新核对。</p>
+<dl><dt>退货实收</dt><dd>米白 · 1 盒</dd><dt>实际批号</dt><dd>DEMO-01</dd></dl>
+<label>核实盒数 <input value="1" type="number" min="0" max="1" style="width:75px"></label>
+<label>核准金额（元） <input value="18.00" size="8"></label>
+<textarea placeholder="说明核实结果（必填）"></textarea><div class="actions"><button>确认差异处理</button></div>
+</details>
+<div class="actions"><button id="lookup">核对进度</button><button id="pay" class="primary">发起模拟退款 ¥18.00</button></div>
+<div class="audit"><strong>处理记录</strong><p>10:21　顾客提交申请 · 1 盒</p><p id="events"></p></div>
+</div>
+</article>
+<aside class="phone"><div class="mobile-title">‹　我的订单</div><h2>订单详情</h2>
+<div class="card"><div class="line"><strong>棉布收纳袋</strong><span>¥18.00</span></div><p class="sub">米白 · 1 盒</p><p class="sub">运费 ¥8.00　实付 ¥26.00</p></div>
+<div class="card"><div class="line"><h2>售后服务</h2><span class="sub" id="count">1 条申请</span></div><strong>售后号 SH-001</strong><span class="large" data-state></span><p id="message"></p><p class="dim">本次申请 1 盒 · 该商品剩余可申请 0 盒</p><div class="chip" id="address" hidden>寄回说明（示例）<br>请用原包装寄回至测试收件处。<input placeholder="填写寄回运单号" aria-label="寄回运单号"><button>提交寄回运单</button></div><button id="refresh">核对售后进度</button></div>
+<div class="card" id="retry" hidden><strong>提交结果待确认</strong><p class="sub">上次提交结果还在核实，请继续确认原申请。</p><button class="primary">继续确认原申请</button></div></aside>
+</div></main>
+<dialog id="confirm"><h2>确认原路退款</h2><p>商城单号 CF-1001 · 售后号 SH-001</p><p id="verifyPrompt" hidden>最新核实实收 1 盒 · 金额已变，请重新确认</p><p>本次核准退款 <strong>¥18.00</strong></p><p class="note">本机演示不会退真钱。重复点击仍只处理这笔申请。</p><form method="dialog" class="actions"><button>取消</button><button data-go="pending" class="primary">确认模拟退款</button></form></dialog>
+<dialog id="return"><h2>同意退货退款</h2><label>寄回地址及要求<textarea rows="3">请用原包装寄回至测试收件处。</textarea></label><p>收到并核实退件前不发起退款。</p><form method="dialog" class="actions"><button>返回</button><button data-go="return" class="primary">确认同意寄回</button></form></dialog>
+<script>
+const by=id=>document.getElementById(id)
+const states={
+ review:['待客服审核','申请已收到，商城客服会核对商品和盒数。','审核通过只会记录决定。退款需要单独确认。',''],
+ ready:['待退款','客服已同意退款 ¥18.00，等待发起。','已核准 ¥18.00。请核对原单、申请明细和金额。','10:27　客服 01 · 同意只退款 ¥18.00'],
+ return:['等待退货验收','客服已同意寄回。请填写运单号，仓库核实后再退款。','尚未核实实际收货，不能发起退款。','10:27　客服 01 · 同意退货退款'],
+ corrected:['待退款','退件已重新核实，等待客服确认退款 ¥18.00。','金额已从 ¥17.00 调整为 ¥18.00。请核对最新实收，重新确认退款。','10:32　客服 01 · 当前有效 · 1 盒 · ¥18.00'],
+ pending:['退款处理中','已发起退款，正在按原退款编号核对结果。','暂未确认退款结果，请核对原退款号，不要重新发起。','10:30　客服 02 · 已发起模拟退款 ¥18.00'],
+ done:['模拟退款已确认','已确认模拟退款 ¥18.00，本机演示没有真实收退款。','已按原退款号核实模拟结果。','10:31　模拟支付已确认 ¥18.00'],
+ decline:['申请未通过','暂时无法确认商品破损情况，请补充包装照片后再申请。','拒绝原因已告知顾客。','10:27　客服 01 · 拒绝并说明原因']}
+function draw(){
+ const stage=by('stage').value, uncertain=stage==='uncertain', key=uncertain?'review':stage,role=by('role').value,s=states[key]
+ by('remedy').textContent=['return','corrected'].includes(key)?'退货退款':'只退款'
+ by('retry').hidden=!uncertain;by('count').closest('.card').hidden=uncertain
+ document.querySelectorAll('[data-state]').forEach(node=>node.textContent=s[0])
+ by('message').textContent=s[1];by('notice').textContent=s[2];by('events').textContent=s[3]
+ by('review').hidden=key!=='review'||!['all','review'].includes(role)
+ by('correctedReceipt').hidden=key!=='corrected'
+ by('correctedReceipt').style.display=key==='corrected'?'grid':'none'
+ by('pay').hidden=!['ready','corrected'].includes(key)||!['all','refund'].includes(role)
+ by('address').hidden=key!=='return'
+ by('discrepancy').hidden=key!=='return'||!['all','review'].includes(role)
+ document.querySelector('.phone .dim').textContent='本次申请 1 盒 · 该商品剩余可申请 '+(key==='decline'?1:0)+' 盒'
+}
+by('stage').onchange=by('role').onchange=draw
+by('pay').onclick=()=>{by('verifyPrompt').hidden=by('stage').value!=='corrected';by('confirm').showModal()}
+by('askReturn').onclick=()=>by('return').showModal()
+by('open').onclick=()=>by('detail').scrollIntoView({block:'center'})
+by('reset').onclick=()=>{by('stage').value='review';draw()}
+document.querySelectorAll('[data-go]').forEach(node=>node.onclick=()=>{by('stage').value=node.dataset.go;draw()})
+by('lookup').onclick=by('refresh').onclick=()=>{if(by('stage').value==='pending')by('stage').value='done';draw()}
+draw()
+</script>
+</body></html>

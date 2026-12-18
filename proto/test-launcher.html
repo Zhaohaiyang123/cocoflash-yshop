@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>结算原型测试入口</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="launcher-body">
+    <main class="launcher">
+      <h1>结算原型 · 测试入口</h1>
+      <p>这里设置模拟账号和服务结果。顾客购物页不会显示这些测试设置。</p>
+      <label
+        >模拟账号<select id="account">
+          <option value="retail">零售顾客</option>
+          <option value="optical">已审核眼镜店</option>
+          <option value="wholesale">已审核批发商</option>
+        </select></label
+      >
+      <label
+        >模拟锁货结果<select id="lockMode">
+          <option value="locked">整单锁货确认</option>
+          <option value="unknown">结果待查</option>
+          <option value="shortage">一项缺货</option>
+        </select></label
+      >
+      <label
+        >TEST-E01 的库存<select id="inventory">
+          <option value="normal">正常库存</option>
+          <option value="unknown">库存未知</option>
+          <option value="zero">确认缺货</option>
+        </select></label
+      >
+      <label
+        >测试运费（元）<input
+          id="freight"
+          type="text"
+          inputmode="decimal"
+          value="8.00"
+          aria-describedby="freight-help"
+      /></label>
+      <p id="freight-help">仅用于本地测试；可填 0，最多两位小数。</p>
+      <label class="check-label"
+        ><input type="checkbox" id="priceChange" />模拟 TEST-E01 涨价 5
+        元</label
+      >
+      <div class="launcher-actions">
+        <button class="primary" id="start">开始新的模拟账号</button
+        ><button id="update">更新测试条件</button>
+      </div>
+      <p id="status" role="status">
+        所有资料均为合成示例；不连接仓库、支付或真实客户。
+      </p>
+      <a href="customer.html">返回当前顾客页面</a>
+    </main>
+    <script src="test-launcher.js"></script>
+  </body>
+</html>

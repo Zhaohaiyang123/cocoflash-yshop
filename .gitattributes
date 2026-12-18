@@ -1,0 +1,9 @@
+# Preserve supplied templates and vendor evidence byte for byte.
+AGENTS.md -text
+CLAUDE.md -text
+.agents/roles/* -text
+.claude/agents/* -text
+.codex/config.toml -text
+.codex/agents/* -text
+docs/STATUS.md -text
+docs/reference/** -text

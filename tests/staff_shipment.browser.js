@@ -1,0 +1,44 @@
+async page => {
+ const base=process.env.STAFF_FIXTURE_BASE || 'http://127.0.0.1:5517', prefix='/admin-api/order/cocoflash/';
+ const menu=[{id:7,parentId:0,name:'商城',path:'/ops',visible:true,children:[{id:8,parentId:7,name:'订单查询',path:'desk',component:'mall/order/cocoflash/desk/index',componentName:'CocoflashTransactionDesk',visible:true,keepAlive:true}]}];
+ const parcel=(tracking,boxes)=>({parcelId:tracking,trackingNo:tracking,carrier:'示例快递',dispatchedAt:1700000000000,pickedUpAt:null,signedAt:null,lines:[{lineId:tracking,erpSkuId:'SAMPLE',boxes,lot:null}]});
+ const shipment=(orderNo)=>({orderNo,orderedBoxes:3,shippedBoxes:3,outstandingBoxes:0,packages:[parcel('LOCAL-WAY-1',1),parcel('LOCAL-WAY-2',2)],incompleteReason:null});
+ const row=no=>({orderNo:no,state:'PAID_WAIT_WAREHOUSE',role:'RETAIL',totalFen:300,originalRead:'COMPLETE',supplierRead:'READ',supplier:{state:'WAREHOUSE_CONFIRMED',amountFen:null},merchantRead:'UNKNOWN',refundRead:'UNKNOWN',warehouseJob:'LOCAL-JOB',shipment:shipment(no),lines:[]});
+ let mode='failure', delayed, markDelayed;const calls=[],errors=[];
+ const delayedStarted = new Promise(resolve => { markDelayed = resolve });
+ const bounded = (promise, label) => { let timer; return Promise.race([promise, new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label)),10000)})]).finally(()=>clearTimeout(timer)) };
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',async route=>{const u=new URL(route.request().url()),p=u.pathname;if(u.origin!==base)return route.abort();if(!p.startsWith('/admin-api/'))return route.continue();calls.push(p);const ok=data=>route.fulfill({json:{code:0,data}});
+  if(p.endsWith('/get-permission-info'))return ok({permissions:['order:store-order:query'],menus:menu,roles:['staff'],user:{id:1,nickname:'员工',avatar:''}});
+  if(p.endsWith('/dict-data/simple-list'))return ok([]);
+  if(p===prefix+'desk/orders')return ok({items:[row('ORDER-A'),row('ORDER-B')],total:2});
+  if(p===prefix+'desk/operations/exceptions'||p===prefix+'desk/audit')return ok([]);
+  if(p===prefix+'shipment') { if(mode==='failure')return route.fulfill({json:{code:500,msg:'fixture failure'}}); if(mode==='delayed'){await new Promise(resolve=>{delayed=resolve;markDelayed()});return ok({...shipment('ORDER-A'),packages:[parcel('LATE-WRONG-WAYBILL',3)]})} return ok({...shipment('ORDER-A'),incompleteReason:'最近一次物流读取待核实'}); }
+  return ok([]);
+ });
+ await page.addInitScript(()=>{const now=Date.now();localStorage.setItem('ACCESS_TOKEN',JSON.stringify({c:now,e:now+600000,v:JSON.stringify('fixture-token')}))});
+ const check=(condition,message)=>{if(!condition)throw Error(message)};
+ await page.goto(base+'/ops/desk');await page.getByText('ORDER-A',{exact:true}).waitFor({timeout:55000});
+ await page.getByRole('row').filter({hasText:'ORDER-A'}).getByRole('button',{name:'查看原单'}).click();
+ const drawer=page.locator('.el-drawer:visible');await drawer.getByText(/已发 3 \/ 3 盒，待发 0 盒/).waitFor();
+ await drawer.getByText('LOCAL-WAY-1',{exact:false}).waitFor();await drawer.getByText('LOCAL-WAY-2',{exact:false}).waitFor();
+ await drawer.getByText(/未提供批号/).waitFor();check(!(await drawer.innerText()).includes('等待仓库'),'known dispatch cannot be waiting for warehouse');
+ await drawer.getByRole('button',{name:'刷新本单包裹'}).click();await drawer.getByText(/本次读取失败，以下为之前的信息/).waitFor();
+ await drawer.getByText('LOCAL-WAY-2',{exact:false}).waitFor();
+ mode='incomplete';await drawer.getByRole('button',{name:'刷新本单包裹'}).click();await drawer.getByText(/最近一次读取不完整，以下为之前已确认的信息/).waitFor();
+ mode='delayed';await drawer.getByRole('button',{name:'刷新本单包裹'}).click();
+ await bounded(delayedStarted, 'delayed shipment request did not start');
+ await drawer.locator('.el-drawer__close-btn').click();await drawer.waitFor({state:'hidden',timeout:10000});
+ await page.getByRole('row').filter({hasText:'ORDER-B'}).getByRole('button',{name:'查看原单'}).click();
+ await drawer.getByText('ORDER-B',{exact:true}).waitFor({timeout:10000});
+ const lateResponse=page.waitForResponse(r=>new URL(r.url()).pathname===prefix+'shipment', {timeout:10000});
+ delayed();const response=await lateResponse;await bounded(response.finished(), 'delayed shipment response did not finish');
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await drawer.getByText('ORDER-B',{exact:true}).waitFor({timeout:10000});
+ const content=await drawer.innerText();
+ check(!content.includes('ORDER-A'),'late original response must not replace open order');
+ check(!content.includes('LATE-WRONG-WAYBILL'),'late shipment must not contaminate the open order');
+ await drawer.getByText('LOCAL-WAY-2',{exact:false}).waitFor({timeout:10000});
+ check(calls.filter(p=>p===prefix+'shipment').length===3,'refresh must use only explicit one-order GET');check(errors.length===0,'uncaught errors: '+errors.join(','));
+ return {passed:7,total:7};
+}

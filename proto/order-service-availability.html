@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可可闪电 · 订单详情中的售后服务</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:#173e3a;font:15px/1.65 system-ui,sans-serif}main{width:min(100%,390px);padding:16px;margin:auto}h1{font-size:23px}section{display:flex;flex-direction:column;gap:12px;background:white;padding:18px;margin:12px 0;border-radius:14px}strong{font-size:16px}p{margin:0}button{font:inherit;background:#f4f6f5;border:1px solid #e1ebe5;border-radius:8px;padding:8px;color:inherit}label{display:block;padding:8px;color:#415d59}small{color:#496966}
+</style>
+<main>
+<h1>订单详情</h1>
+<section><strong>物流与包裹</strong><p>已发齐 · 共 1 盒</p><small>实际发货和签收分别核对。</small></section>
+<section><strong>售后服务</strong><p id="hint">联调店暂未开放在线售后。请保留订单号，联系店铺工作人员。</p><button id="apply" hidden>申请售后</button></section>
+<label><input id="demo" type="checkbox">切换为支持在线售后的模拟店</label>
+<small>此处仅演示现有订单详情中的提示和入口。上方包裹为示意数据。</small>
+</main>
+<script>
+const demo=document.getElementById('demo')
+demo.onchange=()=>{document.getElementById('hint').hidden=demo.checked;document.getElementById('apply').hidden=!demo.checked}
+</script>
+</html>

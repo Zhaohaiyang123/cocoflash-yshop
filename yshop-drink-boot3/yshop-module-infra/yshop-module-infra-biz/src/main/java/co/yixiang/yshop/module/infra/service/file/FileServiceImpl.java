@@ -1,0 +1,137 @@
+package co.yixiang.yshop.module.infra.service.file;
+
+import cn.hutool.core.lang.Assert;
+import cn.hutool.core.util.StrUtil;
+import co.yixiang.yshop.framework.common.pojo.PageResult;
+import co.yixiang.yshop.framework.common.util.io.FileUtils;
+import co.yixiang.yshop.framework.common.util.object.BeanUtils;
+import co.yixiang.yshop.module.infra.framework.file.core.client.FileClient;
+import co.yixiang.yshop.module.infra.framework.file.core.client.s3.FilePresignedUrlRespDTO;
+import co.yixiang.yshop.module.infra.framework.file.core.utils.FileTypeUtils;
+import co.yixiang.yshop.module.infra.controller.admin.file.vo.file.FileCreateReqVO;
+import co.yixiang.yshop.module.infra.controller.admin.file.vo.file.FilePageReqVO;
+import co.yixiang.yshop.module.infra.controller.admin.file.vo.file.FilePresignedUrlRespVO;
+import co.yixiang.yshop.module.infra.dal.dataobject.file.FileDO;
+import co.yixiang.yshop.module.infra.dal.mysql.file.FileMapper;
+import co.yixiang.yshop.module.infra.dal.mysql.file.FileContentMapper;
+import jakarta.annotation.Resource;
+import lombok.SneakyThrows;
+import org.springframework.stereotype.Service;
+
+import static co.yixiang.yshop.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static co.yixiang.yshop.module.infra.enums.ErrorCodeConstants.FILE_NOT_EXISTS;
+
+/**
+ * 文件 Service 实现类
+ *
+ * @author yshop
+ */
+@Service
+public class FileServiceImpl implements FileService {
+
+    @Resource
+    private FileConfigService fileConfigService;
+
+    @Resource
+    private FileMapper fileMapper;
+
+    @Resource
+    private FileContentMapper fileContentMapper;
+
+    @Override
+    public PageResult<FileDO> getFilePage(FilePageReqVO pageReqVO) {
+        return fileMapper.selectPage(pageReqVO);
+    }
+
+    @Override
+    @SneakyThrows
+    public String createFile(String name, String path, byte[] content) {
+        if (restrictedProductPath(path)) {
+            throw new IllegalArgumentException("Restricted product path");
+        }
+        // 计算默认的 path 名
+        String type = FileTypeUtils.getMineType(content, name);
+        if (StrUtil.isEmpty(path)) {
+            path = FileUtils.generatePath(content, name);
+        }
+        // 如果 name 为空，则使用 path 填充
+        if (StrUtil.isEmpty(name)) {
+            name = path;
+        }
+
+        // 上传到文件存储器
+        FileClient client = fileConfigService.getMasterFileClient();
+        Assert.notNull(client, "客户端(master) 不能为空");
+        String url = client.upload(content, path, type);
+
+        // 保存到数据库
+        FileDO file = new FileDO();
+        file.setConfigId(client.getId());
+        file.setName(name);
+        file.setPath(path);
+        file.setUrl(url);
+        file.setType(type);
+        file.setSize(content.length);
+        fileMapper.insert(file);
+        return url;
+    }
+
+    @Override
+    public Long createFile(FileCreateReqVO createReqVO) {
+        if (restrictedProductPath(createReqVO.getPath())) throw new IllegalArgumentException("Restricted product path");
+        FileDO file = BeanUtils.toBean(createReqVO, FileDO.class);
+        fileMapper.insert(file);
+        return file.getId();
+    }
+
+    @Override
+    public void deleteFile(Long id) throws Exception {
+        // 校验存在
+        FileDO file = validateFileExists(id);
+        if (restrictedProductPath(file.getPath())) throw new IllegalArgumentException("Restricted product path");
+
+        // 从文件存储器中删除
+        FileClient client = fileConfigService.getFileClient(file.getConfigId());
+        Assert.notNull(client, "客户端({}) 不能为空", file.getConfigId());
+        client.delete(file.getPath());
+
+        // 删除记录
+        fileMapper.deleteById(id);
+    }
+
+    private FileDO validateFileExists(Long id) {
+        FileDO fileDO = fileMapper.selectById(id);
+        if (fileDO == null) {
+            throw exception(FILE_NOT_EXISTS);
+        }
+        return fileDO;
+    }
+
+    @Override
+    public byte[] getFileContent(Long configId, String path) throws Exception {
+        if (restrictedProductPath(path)) return null;
+        FileClient client = fileConfigService.getFileClient(configId);
+        Assert.notNull(client, "客户端({}) 不能为空", configId);
+        return client.getContent(path);
+    }
+
+    @Override
+    public FilePresignedUrlRespVO getFilePresignedUrl(String path) throws Exception {
+        if (restrictedProductPath(path)) {
+            throw new IllegalArgumentException("Restricted product path");
+        }
+        FileClient fileClient = fileConfigService.getMasterFileClient();
+        FilePresignedUrlRespDTO presignedObjectUrl = fileClient.getPresignedObjectUrl(path);
+        return BeanUtils.toBean(presignedObjectUrl, FilePresignedUrlRespVO.class,
+                object -> object.setConfigId(fileClient.getId()));
+    }
+
+
+    private boolean restrictedProductPath(String path) {
+        if (path == null) return false;
+        if (path.toLowerCase(java.util.Locale.ROOT).startsWith("_cocoflash_product_private/")) return true;
+        // The DB path column has a case- and accent-insensitive collation.
+        // Match the supplied path using the column's actual comparison rules.
+        return fileContentMapper.countRestrictedProductPath(path) > 0;
+    }
+}

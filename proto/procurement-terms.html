@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>进货退货期限 · CocoFlash</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5fa;
+        color: #202743;
+        font:
+          14px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          sans-serif;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid #e9eaf1;
+      }
+      .top {
+        max-width: 1160px;
+        margin: auto;
+        padding: 17px 24px;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 16px;
+        margin-right: auto;
+      }
+      .tag {
+        font-size: 12px;
+        color: #81879b;
+      }
+      nav {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+      a {
+        color: #747b91;
+        text-decoration: none;
+      }
+      a.active {
+        color: #564eb0;
+        font-weight: 600;
+      }
+      main {
+        max-width: 1160px;
+        margin: 28px auto;
+        padding: 0 24px;
+      }
+      .crumb {
+        color: #8990a3;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 5px;
+      }
+      p {
+        margin: 5px 0;
+        color: #6e768d;
+      }
+      .intro {
+        margin-bottom: 24px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid #e9eaf1;
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 16px;
+      }
+      .row {
+        display: flex;
+        gap: 28px;
+        align-items: start;
+      }
+      .label {
+        width: 180px;
+        flex: none;
+        font-weight: 600;
+      }
+      .content {
+        flex: 1;
+      }
+      .hint {
+        font-size: 13px;
+        color: #81899d;
+      }
+      .line {
+        border-top: 1px solid #eff0f5;
+        margin: 22px 0;
+      }
+      input {
+        font: inherit;
+        border: 1px solid #d9dce7;
+        border-radius: 5px;
+        padding: 8px 10px;
+        color: #202743;
+        width: 100px;
+      }
+      input[type="date"] {
+        width: 155px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid #d9dce7;
+        background: white;
+        color: #333b54;
+        padding: 8px 15px;
+        border-radius: 5px;
+      }
+      button.primary {
+        background: #564eb0;
+        border-color: #564eb0;
+        color: white;
+      }
+      button:hover {
+        opacity: 0.85;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .message {
+        color: #b14747;
+        min-height: 22px;
+      }
+      .notice {
+        background: #f4f3fc;
+        border-left: 3px solid #746bc5;
+        padding: 12px 16px;
+        color: #4d526e;
+        margin-top: 18px;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 18px;
+      }
+      .order {
+        border: 1px solid #e6e8f0;
+        border-radius: 6px;
+        padding: 18px;
+      }
+      .order h3 {
+        font-size: 14px;
+        margin: 0 0 12px;
+      }
+      .order dl {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 7px;
+        margin: 0;
+      }
+      .order dt {
+        color: #9298a9;
+      }
+      .order dd {
+        margin: 0;
+      }
+      .result {
+        margin-top: 15px;
+        padding-top: 12px;
+        border-top: 1px solid #eff0f5;
+        font-weight: 600;
+        color: #564eb0;
+      }
+      .history {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #eff0f5;
+      }
+      th {
+        color: #9298a9;
+        font-weight: 400;
+      }
+      .foot {
+        color: #9298a9;
+        font-size: 12px;
+        padding: 4px 0 30px;
+      }
+      @media (max-width: 700px) {
+        .row {
+          display: block;
+        }
+        .label {
+          width: auto;
+          margin-bottom: 8px;
+        }
+        .compare {
+          grid-template-columns: 1fr;
+        }
+        .top {
+          gap: 12px;
+        }
+        nav {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <div class="brand">
+          CocoFlash 可可闪电 <span class="tag">　离线原型 · 示例数据</span>
+        </div>
+        <nav>
+          <a class="active" href="procurement-terms.html">进货退货期限</a
+          ><a href="after-sale-exceptions.html">异常售后</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="crumb">系统设置 / 结算设置 / 进货退货期限</div>
+      <div class="intro">
+        <h1>进货退货期限</h1>
+        <p>在结算设置中管理眼镜店和批发客户的普通质量退货期限。</p>
+      </div>
+      <section class="panel">
+        <h2>结算设置</h2>
+        <p>以下设置由眼镜店和批发客户共用，零售客户不受影响。</p>
+        <div class="line"></div>
+        <div class="row">
+          <div class="label">质量问题退货期限</div>
+          <div class="content">
+            <label
+              ><input
+                id="days"
+                type="number"
+                min="1"
+                max="365"
+                step="1"
+                value="7"
+              />　个自然日</label
+            >
+            <p class="hint">
+              从每个包裹签收次日算第 1
+              天，签收当天也可申请。仅适用于质量问题；默认 7 天。本演示可输入 1
+              至 365 天，仅为演示范围，实际范围待确定。
+            </p>
+            <div class="actions">
+              <button class="primary" id="prepare">模拟保存</button
+              ><button id="try14">试改为 14 天</button
+              ><button id="reset">重置演示</button>
+            </div>
+            <div id="error" class="message" role="alert"></div>
+            <div id="confirm" hidden>
+              确定将期限改为
+              <strong id="proposed"></strong> 天？已有订单保留原期限。
+              <button class="primary" id="apply">确认模拟修改</button>
+              <button id="cancel">取消</button>
+            </div>
+          </div>
+        </div>
+        <div class="notice">
+          订单创建时保留当时的规则版本，即使订单当时还未付款，也不会因为后来修改设置而改变。
+        </div>
+      </section>
+      <section class="panel">
+        <h2>试一试：同日签收，新旧订单对比</h2>
+        <p>
+          示例包裹均在 2027 年 3 月 1
+          日签收。更改申请日期，看看首次提交时的判断。
+        </p>
+        <div class="actions">
+          <label
+            >申请日期　<input type="date" id="date" value="2027-03-10" /></label
+          ><button data-date="2027-03-08">第 7 天</button
+          ><button data-date="2027-03-09">第 8 天</button
+          ><button data-date="2027-03-10">第 9 天</button>
+        </div>
+        <div class="compare">
+          <div class="order">
+            <h3>旧订单 <span class="hint">修改前创建 · 原先未付款</span></h3>
+            <dl>
+              <dt>保留规则</dt>
+              <dd>版本 1 · 7 个自然日</dd>
+              <dt>签收日期</dt>
+              <dd>2027-03-01</dd>
+              <dt>最晚申请</dt>
+              <dd>2027-03-08（第 7 天）</dd>
+            </dl>
+            <div class="result" id="old"></div>
+          </div>
+          <div class="order">
+            <h3>新订单 <span class="hint">按当前设置创建</span></h3>
+            <dl>
+              <dt>使用规则</dt>
+              <dd id="newVersion"></dd>
+              <dt>签收日期</dt>
+              <dd>2027-03-01</dd>
+              <dt>最晚申请</dt>
+              <dd id="deadline"></dd>
+            </dl>
+            <div class="result" id="new"></div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top: 16px">
+          每个包裹在首次提交申请时分别判断。超过期限属于普通政策范围外，请联系工作人员；凭证不足时进入工作人员处理，并非自动通过。
+        </p>
+      </section>
+      <section class="panel">
+        <h2>规则版本</h2>
+        <p>这里展示本次演示中的修改记录。</p>
+        <table class="history">
+          <thead>
+            <tr>
+              <th>版本</th>
+              <th>期限</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="history"></tbody>
+        </table>
+      </section>
+      <div class="foot">离线演示，关闭页面后不会保存，也不会修改真实设置。</div>
+    </main>
+    <script>
+      let versions = [7],
+        pending = null
+      const $ = (id) => document.getElementById(id)
+      function render() {
+        let n = versions.at(-1),
+          date = $("date").value,
+          start = Date.UTC(2027, 2, 1),
+          t = Date.parse(date + "T00:00:00Z"),
+          day = Math.floor((t - start) / 86400000)
+        let deadline = new Date(start + n * 86400000).toISOString().slice(0, 10)
+        $("newVersion").textContent = `版本 ${versions.length} · ${n} 个自然日`
+        $("deadline").textContent = `${deadline}（第 ${n} 天）`
+        function result(limit) {
+          if (!date || !Number.isFinite(day)) return "请选择有效的申请日期"
+          if (day < 0) return "签收前不能按此包裹提交"
+          return `${day === 0 ? "签收当天" : `第 ${day} 天`} · ${day <= limit ? "在普通质量退货期限内，仍需审核凭证" : "超出普通政策范围，请联系工作人员"}`
+        }
+        $("old").textContent = result(7)
+        $("new").textContent = result(n)
+        $("history").innerHTML = versions
+          .map(
+            (v, i) =>
+              `<tr><td>版本 ${i + 1}</td><td>${v} 个自然日</td><td>${i === versions.length - 1 ? "当前" : "历史"}</td></tr>`,
+          )
+          .reverse()
+          .join("")
+      }
+      $("prepare").onclick = () => {
+        let raw = $("days").value,
+          n = Number(raw)
+        $("confirm").hidden = true
+        pending = null
+        if (!raw || !Number.isInteger(n) || n < 1 || n > 365) {
+          $("error").textContent =
+            "本演示请输入 1 到 365 之间的整数天数，实际范围待确定；设置没有改变。"
+          return
+        }
+        if (n === versions.at(-1)) {
+          $("error").textContent = "天数没有变化，无需保存。"
+          return
+        }
+        $("error").textContent = ""
+        pending = n
+        $("proposed").textContent = n
+        $("confirm").hidden = false
+      }
+      $("try14").onclick = () => {
+        $("days").value = 14
+        $("prepare").click()
+      }
+      $("apply").onclick = () => {
+        if (pending === null) return
+        versions.push(pending)
+        pending = null
+        $("confirm").hidden = true
+        render()
+      }
+      $("cancel").onclick = () => {
+        pending = null
+        $("confirm").hidden = true
+      }
+      $("days").oninput = () => {
+        pending = null
+        $("confirm").hidden = true
+        $("error").textContent = ""
+      }
+      $("date").oninput = () => {
+        pending = null
+        $("confirm").hidden = true
+        render()
+      }
+      document.querySelectorAll("[data-date]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            $("date").value = b.dataset.date
+            pending = null
+            $("confirm").hidden = true
+            render()
+          }),
+      )
+      $("reset").onclick = () => {
+        versions = [7]
+        pending = null
+        $("days").value = 7
+        $("date").value = "2027-03-10"
+        $("error").textContent = ""
+        $("confirm").hidden = true
+        render()
+      }
+      render()
+    </script>
+  </body>
+</html>

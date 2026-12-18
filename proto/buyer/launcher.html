@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>资格原型测试入口</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="launcher-bg">
+    <main class="launcher">
+      <div class="eyebrow">COCOFLASH · 本地设计稿</div>
+      <h1>资格流程测试入口</h1>
+      <p>
+        选择模拟账号或工作人员，再进入页面。所有名称、证照和记录都是合成示例。
+      </p>
+      <section>
+        <h2>顾客账号</h2>
+        <label
+          >选择示例<select id="account">
+            <option value="ACCOUNT-01">新批发申请 · 未提交</option>
+            <option value="ACCOUNT-02">老眼镜店 · 等待绑定审核</option>
+            <option value="ACCOUNT-03">证件号冲突 · 等待核对</option>
+          </select></label
+        ><button class="primary" id="customer">进入顾客页面</button>
+      </section>
+      <section>
+        <h2>工作人员</h2>
+        <label
+          >模拟岗位<select id="staff">
+            <option value="reviewer">有客户资质审核权限</option>
+            <option value="ordinary">普通商品维护人员</option>
+          </select></label
+        ><button id="staff-entry">进入审核后台</button>
+      </section>
+      <section>
+        <button class="quiet" id="reset">重置全部本地示例</button>
+        <p id="message" role="status">
+          页面共享本浏览器的模拟记录，不连接真实服务。
+        </p>
+      </section>
+    </main>
+    <script src="shared.js"></script>
+    <script src="launcher.js"></script>
+  </body>
+</html>

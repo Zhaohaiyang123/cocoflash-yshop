@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict'
+import { createDecisionStore, validDecision } from '../../yshop-drink-vue3/src/views/mall/order/cocoflash/afterSales/decision.mjs'
+
+const decision = (version, extra = {}) => ({ version, status: 'READY', statusText: '待退款', refundText: '待退款', refundNo: 'R1', amountFen: 100, reason: null, actions: ['REFUND', 'CHECK'], receiptEventId: null, ...extra })
+const row = (d, afterSaleNo = 'A') => ({ orderNo: 'O', afterSaleNo, decision: d })
+const store = createDecisionStore()
+assert.equal(validDecision(decision('1')), true)
+assert.equal(validDecision(decision('01')), false)
+assert.equal(store.accept(row(decision('10'))).held, false)
+assert.equal(store.accept(row(decision('9', { status: 'SUCCESS' }))).decision.version, '10')
+assert.equal(store.accept(row(decision('10', { status: 'VERIFY' }))).held, true)
+assert.equal(store.accept(row(decision('11'))).held, true)
+assert.equal(store.accept(row(decision('11')), { recovery: true }).held, false)
+assert.equal(store.accept(row(decision('12', { refundNo: 'other' }))).held, true)
+assert.equal(store.read(row(null)).decision.refundNo, 'R1')
+assert.equal(store.accept(row(decision('1'), 'B')).held, false)
+assert.equal(store.accept(row(null)).held, true)
+assert.equal(store.read(row(null, 'B')).held, false)
+assert.equal(store.accept(row(decision('90071992547409930')), { recovery: true }).decision.version, '90071992547409930')
+console.log('desk decision store checks passed')
+
+const memory = new Map()
+const storage = { getItem: k => memory.get(k) || null, setItem: (k, v) => memory.set(k, v), removeItem: k => memory.delete(k) }
+const first = createDecisionStore(storage)
+first.accept(row(decision('1')))
+assert.equal(first.accept(row(decision('2', { refundNo: null }))).held, true)
+const reopened = createDecisionStore(storage)
+assert.equal(reopened.read(row(null)).reference, 'R1')
+assert.equal(reopened.accept(row(decision('2'))).held, true)
+assert.equal(reopened.accept(row(decision('2')), { recovery: true }).held, false)
+assert.ok(![...memory.values()].join('').includes('amountFen'))
+
+// A deliberately broken comparator must fail the older-version assertion.
+const { readFile } = await import('node:fs/promises')
+const source = await readFile(new URL('../../yshop-drink-vue3/src/views/mall/order/cocoflash/afterSales/decision.mjs', import.meta.url), 'utf8')
+const mutated = source.replace('if (order < 0n) return previous', 'if (order < 0n) return { decision: d, held: false }')
+assert.notEqual(mutated, source, 'mutation target must exist')
+const mutant = await import('data:text/javascript;base64,' + Buffer.from(mutated).toString('base64'))
+const broken = mutant.createDecisionStore(); broken.accept(row(decision('10')))
+assert.throws(() => assert.equal(broken.accept(row(decision('9'))).decision.version, '10'), assert.AssertionError)
+console.log('older-version planted defect detected')
+
+const ordered = createDecisionStore()
+ordered.accept(row(decision('2')))
+assert.equal(ordered.accept(row(decision('1', { refundNo: 'foreign' }))).held, false)
+assert.equal(ordered.read(row(null)).decision.version, '2')

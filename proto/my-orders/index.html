@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>我的订单 · 可可闪电交互原型</title>
+<style>
+:root {
+  --ink:#20253e; --muted:#687085; --violet:#6745d9; --line:#eeeff5;
+  --wash:#f5f6fa; --pale:#f0edff; --mint:#147764;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--wash); -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd {margin:0}
+button,input {font:inherit; color:inherit; border:0; background:none; padding:0}
+button {cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+button:active {opacity:.7}
+button:focus-visible,input:focus-visible {outline:2px solid var(--violet); outline-offset:1px}
+svg {display:block; flex:none}
+h1 {font-size:17px}
+h2 {font-size:16px}
+h3 {font-size:14px}
+small,.small {font-size:12px}
+.muted,dt {color:var(--muted)}
+.violet {color:var(--violet)}
+.row,.spread,.center,.pill,.bare {display:flex; align-items:center; gap:6px}
+.spread {justify-content:space-between}
+.center,.pill,.bare {justify-content:center}
+.num {font-family:"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums}
+.screen {height:100vh; height:100dvh; max-width:530px; margin:auto; position:relative; overflow:hidden; background:var(--wash)}
+#page {height:100%; display:flex; flex-direction:column}
+header {background:white; padding-top:env(safe-area-inset-top); flex:none; position:relative; z-index:1}
+.titlebar {min-height:52px; padding:0 14px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center}
+.bare {min-width:40px; min-height:40px; justify-self:start; margin-left:-8px}
+.demo {font-size:11px; font-weight:500; color:#685a98; gap:4px; justify-self:end; padding:5px 9px; border-radius:99px; background:#f5f3fc}
+.search {margin:2px 16px 5px; border-radius:12px; padding:0 12px; background:#f4f5f9; color:var(--muted); height:38px; gap:8px}
+.search input {flex:1; width:0; color:var(--ink); height:100%; font-size:13px}
+.search input::placeholder {color:#81879b}
+.search input:focus {outline:0}
+.search:focus-within {box-shadow:0 0 0 1.5px #a792f6}
+.filters {display:flex; position:relative}
+.tabs {display:flex; overflow:auto; scroll-padding-right:24px; gap:21px; padding:0 24px 0 16px; scrollbar-width:none}
+.tabs::-webkit-scrollbar,main::-webkit-scrollbar {display:none}
+.tabs button {position:relative; flex:none; color:#535b72; height:47px}
+.tabs button[aria-pressed=true] {font-weight:650; color:var(--violet)}
+.tabs button[aria-pressed=true]::after {content:""; position:absolute; left:calc(50% - 11px); bottom:5px; width:22px; height:3px; border-radius:6px; background:currentColor}
+.filters::after {content:""; position:absolute; right:36px; top:0; bottom:0; width:23px; background:linear-gradient(90deg,transparent,#fff 90%); pointer-events:none}
+.expand {width:37px; flex:none; box-shadow:-9px 0 12px -4px white; z-index:1; color:#535b72}
+main {flex:1; overflow:auto; scrollbar-width:none; padding:12px 12px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior:contain}
+.panel,.card {width:100%; text-align:left; display:block; background:white; border-radius:18px; padding:16px; margin-bottom:11px; box-shadow:0 2px 6px #242b5310}
+.card {padding:14px 15px}
+.card-top {font-size:12px; margin-bottom:14px; line-height:20px}
+.stamp {gap:9px; font-size:12px; white-space:nowrap}
+.stamp strong {font-size:13px; font-weight:600}
+.stamp .muted {border-left:1px solid #e3e4ec; padding-left:9px; line-height:1}
+.status {font-size:13px; font-weight:600; color:var(--violet); white-space:nowrap}
+.status.unpaid {color:#bf511d}
+.status.closed, .status.checking {color:var(--muted)}
+.status.positive, .positive {color:var(--mint)}
+.item {display:flex; gap:12px; align-items:center}
+.item + .item {margin-top:14px}
+.art {border-radius:13px; width:82px; height:82px}
+.item-info {flex:1; min-width:0}
+.item-title {font-size:15px; font-weight:600; line-height:1.4}
+.spec {margin:3px 0 4px; font-size:12px; color:var(--muted)}
+.unit {font-size:14px; font-weight:600}
+.count {font-size:13px; font-weight:400; color:var(--muted)}
+.total {justify-content:flex-end; gap:10px; margin-top:13px; font-size:12px}
+.price {display:inline-flex; align-items:baseline; gap:1px; font-weight:700; font-size:19px; line-height:1.1}
+.price small {font-size:13px}
+.price .cent {font-size:14px}
+.action {margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:12px; color:var(--muted)}
+.pill {min-height:34px; border:1px solid #dfe1ec; border-radius:40px; padding:0 17px; font-size:13px; font-weight:550; color:var(--ink); white-space:nowrap}
+.primary {background:var(--violet); border-color:var(--violet); color:white}
+.tinted {background:var(--pale); border-color:transparent; color:#5937c8}
+.ending {text-align:center; color:#7a8196; font-size:12px; padding:7px 0}
+.empty {text-align:center; display:grid; justify-items:center; gap:12px; padding:64px 0}
+.hero {padding:10px 5px 20px; display:flex; align-items:center; gap:13px}
+.hero h2 {font-size:22px; margin-bottom:4px}
+.hero p {font-size:13px; color:#625e7b}
+.hero .symbol,.mark {display:grid; place-items:center; color:var(--violet); background:white; border-radius:50%; width:46px; height:46px; flex:none}
+.hero.success .symbol {background:var(--mint); color:white}
+.hero.success h2, .hero.success p {color:var(--mint)}
+main.detail,main.mine {background:linear-gradient(#ede9ff,transparent 255px),var(--wash)}
+main.mine {padding-top:24px}
+.profile {gap:14px; padding:0 6px 25px}
+.profile h2 {font-size:21px; margin-bottom:4px}
+.shortcuts {display:grid; grid-template-columns:repeat(5,1fr); margin:20px -9px 3px}
+.shortcuts button {font-size:12px; display:grid; justify-items:center; gap:7px}
+.shortcuts .symbol {color:var(--violet); position:relative}
+.badge {position:absolute; background:#fff; border-radius:12px; color:var(--violet); font-size:10px; line-height:15px; min-width:17px; top:-6px; right:-9px; border:1px solid #b9a6fa}
+.menus button {width:100%; padding:9px 0}
+.menus button+button {border-top:1px solid var(--line)}
+.rating {display:flex; justify-content:space-between; color:var(--violet); font-size:30px}
+.rating button {width:18%}
+.sheet textarea {width:100%; font:inherit; border:0; border-radius:10px; background:var(--wash); padding:12px; margin:10px 0}
+.section-title {margin:24px 5px 11px}
+.panel h2 {font-size:15px; margin-bottom:13px}
+.panel h2:last-child,.panel .spread h2 {margin:0}
+dl {font-size:13px; display:grid; gap:12px}
+dl > div {display:flex; gap:12px; justify-content:space-between; align-items:baseline}
+dt {flex:none}
+dd {text-align:right; overflow-wrap:anywhere}
+.copy {color:var(--violet); margin-left:6px; font-size:12px; font-weight:600}
+.rule {margin:15px 0; border-top:1px solid var(--line)}
+.note {font-size:12px; margin-top:11px; padding:11px; border-radius:10px; background:var(--wash); color:#62677e}
+.parcel .note {margin:10px 0}
+.address {padding-left:26px; margin-top:5px}
+footer {background:white; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line)}
+footer .pill {min-height:42px; font-size:14px; flex:1}
+footer .primary {flex:1.4}
+footer .row {gap:9px}
+.demo-result {width:100%; color:var(--violet); font-size:12px; margin-top:10px; padding:4px 0}
+#veil {position:absolute; inset:0; background:#11133166; z-index:2; display:flex; align-items:end}
+[hidden] {display:none!important}
+.sheet {background:white; padding:19px 19px calc(24px + env(safe-area-inset-bottom)); border-radius:23px 23px 0 0; width:100%; max-height:90%; overflow:auto}
+.sheet p {margin:10px 0 16px; font-size:13px; color:var(--muted)}
+.sheet .pill {min-height:42px; flex:1}
+.sheet-options {display:grid; gap:9px; grid-template-columns:1fr 1fr; margin-top:14px}
+.toast {background:#21263ef2; color:white; position:absolute; z-index:3; bottom:22%; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; padding:11px 17px; border-radius:12px; font-size:13px}
+aside {display:none}
+@media(max-width:370px) {
+  main {padding-left:9px; padding-right:9px}
+  .card,.panel {padding:13px}
+  .stamp {gap:6px; font-size:11px}
+  .art {width:74px; height:74px}
+  .item {gap:10px}
+  .item-title {font-size:14px}
+  .tabs {gap:18px}
+  .spec {font-size:11.5px}
+  .hero p {font-size:12px}
+}
+@media(min-width:760px) {
+  body {min-height:100vh; display:flex; gap:clamp(50px,8vw,130px); align-items:center; justify-content:center; background:radial-gradient(ellipse at 70% 90%,#dcd9ff,transparent 52%),radial-gradient(ellipse at 15% 10%,#ebe7ff,transparent 45%),#f4f5fc}
+  aside {display:block; width:238px}
+  .screen {width:409px; height:clamp(550px,94dvh,868px); border:8px solid white; border-radius:39px; box-shadow:0 25px 74px -19px #433c8555,0 0 0 1px #d9d8e9; margin:16px 0}
+  .brand {font-size:23px; font-weight:750; letter-spacing:-.7px; gap:10px}
+  .mark {background:var(--violet); color:white; width:37px; height:37px; border-radius:13px}
+  aside p {font-size:13px; color:var(--muted); margin:15px 0 25px}
+  aside nav {display:grid; gap:6px}
+  .scene {font-size:14px; padding:13px 16px; border-radius:14px; color:#565b72; gap:13px}
+  .scene[aria-pressed=true] {background:white; color:var(--violet); font-weight:650; box-shadow:0 4px 14px #392e8110}
+  .scene:hover {background:#ffffffaa}
+  .scene svg:last-child {margin-left:auto}
+  aside .tip {margin-top:23px; border-top:1px solid #dcddea; padding:17px 0; line-height:1.8; font-size:12px; color:#6a7087}
+  .card:hover {box-shadow:0 2px 10px #44398325}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="row brand"></div>
+  <p>我的订单 · 交互原型</p>
+  <nav aria-label="切换演示场景"></nav>
+  <div class="tip">点右边的订单，试试付款、查包裹。<br>全程使用模拟数据，不会扣款。<br>切换演示场景会重置订单。</div>
+</aside>
+<div class="screen">
+  <div id="page"></div>
+  <div id="veil" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div></div>
+  <div class="toast" role="status" hidden></div>
+</div>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const paths = {
+  bolt:'M14 2 4 14h7l-1 8 10-12h-7z',
+  left:'M15 5l-7 7 7 7', right:'M9 6l6 6-6 6', down:'M6 9l6 6 6-6',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+  layers:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+  mine:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',
+  orders:'M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 5h4',
+  wallet:'M20 9V7H5a2 2 0 0 1 0-4h12v4M3 5v13a2 2 0 0 0 2 2h15v-4m1-6h-5a3 3 0 0 0 0 6h5zm-4 3h-.5',
+  parcel:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V13',
+  truck:'M5 18H2V5h13v13H9m6-10h4l3 5v5h-2M7 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5Zm11 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5ZM15 13h7',
+  review:'M21 13a6 6 0 0 1-6 6h-4l-5 3v-4a6 6 0 0 1-3-5V9a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6zM8 11q4 6 8 0',
+  refund:'M3 10a9 9 0 1 1 1 7M3 4v6h6m1-2 3 4 3-4m-6 5h6m-3 0v4',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3.5 2',
+  ok:'M5 12l5 5 9-10', close:'M6 6l12 12M6 18 18 6',
+  pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z'
+};
+function icon(name,size=20) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+}
+// Each illustration has local gradients so the prototype also opens directly from disk.
+const collections = [
+  ['暮光柔棕','DUSK','#f3ebfe','#b19ae8','#68509c','#986c56'],
+  ['海盐青灰','TIDE','#e3f3f4','#88cacc','#276d82','#486f76'],
+  ['蜜桃浅茶','PEACH','#fff0e7','#f4ae93','#a74b52','#ae7342']
+];
+let artwork = 0;
+function art(color) {
+  const [,name,light,mid,dark,iris]=collections[color];
+  const id='art'+artwork++;
+  const rays=Array.from({length:88},(_,i)=>
+    `<path d="M0 -${10+i%4}V-${16+(i*3)%5}" transform="rotate(${360*i/88})" stroke="${i%3 ? iris : '#fff'}" stroke-width=".65" opacity=".63"/>`).join('');
+  return `<svg class="art" viewBox="0 0 112 112" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}b" x2=".9" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${mid}" stop-opacity=".54"/></linearGradient>
+      <linearGradient id="${id}f" x2=".2" y2="1"><stop stop-color="white"/><stop offset=".53" stop-color="${light}"/><stop offset="1" stop-color="${mid}"/></linearGradient>
+      <radialGradient id="${id}l"><stop offset=".42" stop-color="white" stop-opacity=".55"/><stop offset=".61" stop-color="${iris}" stop-opacity=".52"/><stop offset=".87" stop-color="${iris}" stop-opacity=".84"/><stop offset=".96" stop-color="${dark}"/><stop offset="1" stop-color="#fff"/></radialGradient>
+      <filter id="${id}s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <rect width="112" height="112" fill="url(#${id}b)"/>
+    <ellipse cx="57" cy="91" rx="44" ry="7" fill="${dark}" opacity=".3" filter="url(#${id}s)"/>
+    <g transform="translate(11 22) rotate(-9)">
+      <path d="M0 0 12-5H65L53 0Z" fill="white"/>
+      <path d="M53 0 65-5V67L53 72Z" fill="${dark}" opacity=".76"/>
+      <path d="M0 0H53V72H0Z" fill="url(#${id}f)"/>
+      <path d="M0 48Q21 13 53 32V57Q29 42 0 62" fill="${mid}" opacity=".65"/>
+      <path d="M0 54Q18 20 53 33M0 57Q18 23 53 36M0 60Q18 26 53 39" stroke="white" stroke-width=".6" fill="none"/>
+      <circle cx="30" cy="39" r="13" fill="${dark}" opacity=".27"/>
+      <circle cx="30" cy="39" r="10" fill="${light}" opacity=".9"/>
+      <g font-family="Georgia,serif" fill="${dark}">
+        <text x="5" y="13" font-size="8" letter-spacing="-.4">CocoFlash</text>
+        <text x="5" y="20" font-size="3.3" letter-spacing="1.3">DAILY LENS</text>
+        <text x="5" y="66" font-size="6" letter-spacing="1">${name}</text>
+      </g>
+    </g>
+    <g transform="translate(78 76)">
+      <ellipse cy="6" rx="22" ry="19" fill="${dark}" opacity=".24" filter="url(#${id}s)"/>
+      <circle r="23" fill="#ffffff8c" stroke="white" stroke-width="1.3"/>
+      <circle r="20" fill="url(#${id}l)"/>${rays}
+      <path d="M-16-10Q-10-19 1-17" fill="none" stroke="white" opacity=".8" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="9" cy="-12" r="3.3" fill="white" opacity=".8"/>
+    </g>
+  </svg>`;
+}
+const tabs=['全部订单','待付款','待发货','待收货','待评价','退款售后','已关闭'];
+const symbols=['orders','wallet','parcel','truck','review','refund','close'];
+const scenes={
+  mine:['我的','mine'],list:['我的订单','orders'],unpaid:['待付款','wallet'],
+  checking:['付款确认中','clock'],success:['付款成功','ok'],parcels:['多包裹','truck']
+};
+// All amounts are integer cents. An absent receipt or parcel remains absent.
+const sampleReceipt={time:'2026-12-15 14:03:12',ref:'DEMO-WX-121501'};
+const orders=[
+  {id:'CF2612150816',created:'2026-12-15 14:00:00',filter:1,fee:0,lines:[[0,'-3.00',8900,2]]},
+  {id:'CF2612140763',created:'2026-12-14 18:31:18',filter:2,fee:800,lines:[[1,'-2.50',9900,1]],paid:true},
+  {id:'CF2612120612',created:'2026-12-12 09:24:31',filter:3,fee:0,lines:[[2,'-3.50',7900,1],[0,'-3.00',8900,2]],
+    paid:true,receipt:{time:'2026-12-12 09:25:08',ref:'DEMO-WX-121203'},
+    packages:[
+      {tracking:'SF-DEMO-260001',sent:'2026-12-13 11:12',line:0,batch:'PT-1101'},
+      {tracking:'SF-DEMO-260002',sent:'2026-12-13 15:20',line:1,batch:'DK-1130'}
+    ]},
+  {id:'CF2612100432',created:'2026-12-10 12:36:23',filter:4,fee:800,lines:[[0,'-1.00',8900,1]],
+    paid:true,receipt:{time:'2026-12-10 12:37:15',ref:'DEMO-WX-121004'}},
+  {id:'CF2612090347',created:'2026-12-09 20:01:20',filter:5,fee:800,lines:[[2,'-1.50',7900,1]],
+    paid:true,receipt:{time:'2026-12-09 20:03:41',ref:'DEMO-WX-120905'}},
+  {id:'CF2612060213',created:'2026-12-06 10:11:07',filter:6,fee:800,lines:[[1,'-2.00',9900,1]]}
+];
+const evaluations = new Map();
+let received=false, stars=0;
+let phase='unpaid', view='list', origin='list', selected=0, filter=0, query='', listOffset=0;
+function current(index) {
+  const order=orders[index];
+  if(index===2&&received) return {...order,filter:4};
+  if(index!==0) return order;
+  if(phase==='success') return {...order,filter:2,paid:true,receipt:sampleReceipt};
+  if(phase==='closed') return {...order,filter:6};
+  return {...order,checking:phase==='checking'};
+}
+const cents = n => (n/100).toFixed(2);
+const sum = o => o.lines.reduce((total,[,,price,qty])=>total+price*qty,0);
+const count = o => o.lines.reduce((total,[,,,qty])=>total+qty,0);
+function money(n) {
+  const [integer,fraction]=cents(n).split('.');
+  return `<span class="price num"><small>¥</small>${integer}<span class="cent">.${fraction}</span></span>`;
+}
+const status = o => evaluations.has(o.id)?'已评价':o.checking ? '付款确认中' : tabs[o.filter];
+const product = color => '可可闪电 · '+collections[color][0];
+const spec = power => `日抛 · 10 片装 · ${power} D`;
+const sku = (color,power)=>'CF-'+collections[color][1]+'-'+power.slice(1).replace('.','');
+function item([color,power,price,qty]) {
+  return `<span class="item">${art(color)}
+    <span class="item-info">
+      <span class="item-title">${product(color)}</span>
+      <span class="row spec">${spec(power)}</span>
+      <span class="spread num unit">¥${cents(price)}<span class="count">× ${qty}</span></span>
+    </span>
+  </span>`;
+}
+function card(i) {
+  const o=current(i);
+  const action=o.filter===4&&!evaluations.has(o.id)?'去评价':o.checking?'查付款结果':['','去付款','订单详情','查看物流','订单详情','售后进度','订单详情'][o.filter];
+  const hints=['','14:15 前付款','已付款','已发货 · 2 个包裹','已确认收货','申请待审核','已取消'];
+  const hint=o.checking?'请勿重复付款':hints[o.filter];
+  const pending=o.filter===1&&!o.checking;
+  return `<button class="card" data-order="${i}">
+    <span class="spread card-top">
+      <span class="row stamp num"><strong>${o.created.slice(0,10).replaceAll('-','.')}</strong><span class="muted">${o.id}</span></span>
+      <span class="status ${pending?'unpaid':o.checking?'checking':o.filter===6?'closed':o.paid&&[2,4].includes(o.filter)?'positive':''}">${status(o)}</span>
+    </span>
+    ${o.lines.map(item).join('')}
+    <span class="row total"><span class="muted">共 ${count(o)} 盒</span>
+      <span>${o.paid?'实付':o.filter===6?'合计':'应付'} ${money(sum(o)+o.fee)}</span>
+    </span>
+    <span class="spread action"><span class="row ${!o.checking&&o.paid&&[2,4].includes(o.filter)?'positive':''}">${pending?icon('clock',15):''}${hint}</span>
+      <span class="pill ${pending?'primary':o.packages||o.checking?'tinted':''}">${action}</span>
+    </span>
+  </button>`;
+}
+function bar(title,back=true) {
+  return `<div class="titlebar">
+    ${back?`<button class="bare" data-action="back" aria-label="返回">${icon('left',22)}</button>`:'<span></span>'}
+    <h1>${title}</h1><button class="row demo" data-action="scenes" aria-label="演示场景">${icon('layers',14)}演示</button>
+  </div>`;
+}
+function listHeader() {
+  return `${bar('我的订单')}
+    <label class="row search">${icon('search',18)}<input type="search" placeholder="搜索商品名称、规格或订单号" aria-label="搜索订单"></label>
+    <div class="filters"><nav class="tabs" aria-label="订单分类">${tabs.map((name,i)=>
+      `<button data-filter="${i}" aria-pressed="${filter===i}">${name}</button>`).join('')}</nav>
+    <button class="center expand" data-action="filters" aria-label="展开全部分类">${icon('down',17)}</button></div>`;
+}
+function renderList() {
+  const cards=orders.map((_,i)=>{
+    const o=current(i);
+    const text=[o.id,...o.lines.flatMap(([color,power])=>[product(color),spec(power),sku(color,power)])].join(' ').toLowerCase();
+    const matches=query.toLowerCase().trim().split(/\s+/).every(word=>text.includes(word));
+    return (!filter||filter===o.filter&&!evaluations.has(o.id))&&matches?card(i):'';
+  }).join('');
+  $('main').innerHTML=cards?cards+'<div class="ending">已显示全部结果</div>':
+    `<div class="empty muted">${icon('orders',36)}<h3>${query?'没找到匹配的订单':'暂时没有这类订单'}</h3>
+      <button class="pill tinted" data-action="all">查看全部订单</button></div>`;
+}
+function mine() {
+  return `<div class="row profile">
+    <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="29" fill="white"/><circle cx="30" cy="30" r="26" fill="#b9adff"/>
+      <path d="M11 46Q10 27 20 23C15-2 29 8 29 22H33C40 2 50 13 41 25Q52 34 46 50Q28 65 11 46" fill="#fff8ed"/>
+      <path d="M23 34v2m12-2v2m-9 4q3 4 6 0" fill="none" stroke="#443760" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div><h2>小可</h2><p class="muted">个人消费者</p></div></div>
+    <section class="panel"><div class="spread"><h2>我的订单</h2>
+      <button class="row muted small" data-action="all">全部订单 ${icon('right',14)}</button></div>
+      <nav class="shortcuts" aria-label="我的订单快捷入口">${[1,2,3,4,5].map(i=>{
+        const n=orders.filter((_,k)=>current(k).filter===i&&!evaluations.has(current(k).id)).length;
+        return `<button data-filter="${i}" aria-label="${tabs[i]}"><span class="symbol">${icon(symbols[i],26)}
+          ${n?`<span class="badge">${n}</span>`:''}</span>${tabs[i]}</button>`;
+      }).join('')}</nav></section>
+    <section class="panel menus">
+      <button class="spread" data-action="addresses"><span class="row">${icon('pin',19)}管理地址</span>${icon('right',16)}</button>
+      <button class="spread" data-action="identity"><span class="row">${icon('mine',19)}管理身份</span>${icon('right',16)}</button>
+    </section>
+    <h2 class="section-title">最近订单</h2>${card(0)}${card(1)}`;
+}
+function copy(value) {
+  return `<span class="num">${value}</span><button class="copy" data-copy="${value}" aria-label="复制 ${value}">复制</button>`;
+}
+function fact(label,value) {
+  return `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+}
+function parcel(o,p,i) {
+  const [color,power,,qty]=o.lines[p.line];
+  return `<section class="panel parcel">
+    <div class="spread"><h2>包裹 ${i+1} · 顺丰速运</h2><strong class="violet small">已发货</strong></div>
+    <p class="note">${product(color)} · ${power} D × ${qty} 盒</p>
+    <dl>${fact('运单号',copy(p.tracking))}${fact('发货时间',p.sent)}${fact('生产批号',p.batch)}</dl>
+  </section>`;
+}
+function hero(o) {
+  const subtitles=['','请在 12 月 15 日 14:15 前付款','已付款，等待仓库发货。','已发货，共 2 个包裹。','已确认整单收货，可自愿评价。','客服正在审核你的申请。','你已取消订单，未付款。'];
+  const success=view==='success';
+  const title=success?'付款成功':status(o);
+  const tip=evaluations.has(o.id)?'谢谢你的评价。':success?'已收到付款，等待安排发货。':o.checking?'正在确认付款，请勿重复支付。':
+    selected===0&&o.paid?'已付款，待安排发货。':subtitles[o.filter];
+  return `<div class="hero ${!o.checking&&(success||(o.paid&&[2,4].includes(o.filter)))?'success':''}">
+    <div class="symbol">${icon(success?'ok':o.checking?'clock':symbols[o.filter],25)}</div>
+    <div><h2>${title}</h2><p>${tip}</p></div></div>`;
+}
+function detail(o) {
+  const {receipt}=o;
+  const paidFacts=o.paid?
+    fact('付款时间',receipt?.time||'暂未获取')+fact('微信支付单号',receipt?copy(receipt.ref):'暂未获取'):'';
+  const payment=`<section class="panel"><h2>${o.paid?'付款凭证':'订单信息'}</h2><dl>
+    ${fact('订单号',copy(o.id))}${fact('下单时间',o.created)}
+    ${o.filter===6?'':fact('付款方式','微信支付')}
+    ${fact('付款状态',o.paid?'<span class="positive">已付款</span>':o.checking?'正在确认付款':'未付款')}${paidFacts}</dl>
+    ${o.paid&&!receipt?'<p class="note">已确认收款，暂时没有付款时间和支付单号。</p>':''}
+  </section>`;
+  const basket=`<section class="panel"><h2 class="row">${icon('bolt',17)}可可闪电官方店</h2>
+    ${o.lines.map(item).join('')}
+    <div class="rule"></div><dl>
+      ${fact('商品金额（共 '+count(o)+' 盒）','¥'+cents(sum(o)))}
+      ${fact('运费','¥'+cents(o.fee))}
+      ${fact(o.paid?'实付金额':o.filter===6?'订单金额':'应付金额',money(sum(o)+o.fee))}
+    </dl></section>`;
+  const address=`<section class="panel"><div class="row">${icon('pin',19)}<strong>林**</strong><span class="num">138 **** 0000</span></div>
+    <p class="address muted small">上海市 浦东新区 示例路 ** 号</p></section>`;
+  const packages=o.paid&&o.packages?o.packages.map((p,i)=>parcel(o,p,i)).join(''):'';
+  const afterSale=o.filter===5
+    ? `<section class="panel"><button class="pill" data-action="afterProgress">售后进度</button></section>`
+    : o.paid&&[3,4].includes(o.filter)
+      ? `<section class="panel"><button class="pill" data-action="afterApply">申请售后</button></section>` : '';
+  if(view==='success') return hero(o)+basket+payment+address;
+  const review=evaluations.get(o.id);
+  const result=review?`<section class="panel"><h2>我的评价 · ${review.score} 星</h2><p id="comment"></p></section>`:'';
+  return hero(o)+result+packages+afterSale+address+basket+payment;
+}
+function footer(o) {
+  const button=(label,key,style='')=>`<button class="pill ${style}" data-action="${key}">${label}</button>`;
+  let actions='';
+  if(view==='success') actions=button('全部订单','all')+button('查看订单详情','details','primary');
+  else if(o.filter===3) actions=button('确认收货','confirm','primary');
+  else if(o.filter===4&&!evaluations.has(o.id)) actions=button('暂不评价','back')+button('去评价','review','primary');
+  else if(o.checking) actions=button(origin==='mine'?'返回我的':'返回订单','back')+button('刷新付款结果','refresh','primary');
+  else if(o.filter===1) actions=button('取消订单','cancel')+button('去付款 ¥'+cents(sum(o)+o.fee),'pay','primary');
+  else return '';
+  return `<footer><div class="row">${actions}</div>${o.checking?
+    '<button class="demo-result" data-action="verify">演示专用 · 模拟微信支付确认收款</button>':''}</footer>`;
+}
+function render() {
+  hideSheet();
+  const o=current(selected);
+  const scene=view==='detail'?(selected===0&&phase!=='closed'?phase:selected===2?'parcels':'list'):view;
+  $('aside nav').innerHTML=Object.entries(scenes).map(([key,[title,symbol]])=>
+    `<button class="scene row" data-scene="${key}" aria-pressed="${scene===key}">${icon(symbol,19)}${title}${icon('right',15)}</button>`).join('');
+  const list=view==='list', profile=view==='mine';
+  const head=list?listHeader():bar(profile?'我的':view==='success'?'付款结果':'订单详情',!profile);
+  $('#page').innerHTML=`<header>${head}</header>
+    <main class="${profile?'mine':list?'list':'detail'}">${list?'':profile?mine():detail(o)}</main>
+    ${list||profile?'':footer(o)}`;
+  if(view==='detail') {
+    const scroller=$('main'); let start=null;
+    scroller.addEventListener('touchstart', e=>{start=scroller.scrollTop<=0?e.touches[0].clientY:null}, {passive:true});
+    scroller.addEventListener('touchmove', e=>{if(start!==null && e.touches[0].clientY-start>60) scroller.dataset.pull='ready'}, {passive:true});
+    scroller.addEventListener('touchend', e=>{
+      const distance=start===null?0:e.changedTouches[0].clientY-start;
+      start=null; delete scroller.dataset.pull;
+      if(distance>=60 && scroller.scrollTop<=0) notify('已刷新订单（模拟）');
+    }, {passive:true});
+  }
+  if($('#comment')) $('#comment').textContent=evaluations.get(o.id).comment;
+  if(list){
+    $('input').value=query;
+    $('input').oninput=e=>{query=e.target.value;renderList();$('main').scrollTop=0};
+    renderList();
+    $('.tabs [aria-pressed=true]').scrollIntoView({inline:'nearest',block:'nearest'});
+    $('main').scrollTop=listOffset;
+  }
+}
+function showList(i=0) {
+  filter=i; view='list'; query=''; listOffset=0; render();
+}
+function demo(scene) {
+  received=false; evaluations.clear();
+  phase=['checking','success'].includes(scene)?scene:'unpaid';
+  origin='list'; selected=scene==='parcels'?2:0;
+  query=''; filter=0; listOffset=0;
+  view=['mine','list','success'].includes(scene)?scene:'detail';
+  render();
+}
+function hideSheet() {
+  $('#veil').hidden=true;
+  $('#page').inert=false;
+  $('aside').inert=false;
+  $('.sheet').replaceChildren();
+}
+function sheet(title,content) {
+  $('.sheet').innerHTML=`<div class="spread"><h2 id="sheet-title">${title}</h2>
+    <button class="bare" aria-label="关闭" data-action="dismiss">${icon('close')}</button></div>${content}`;
+  $('#veil').hidden=false;
+  $('#page').inert=true;
+  $('aside').inert=true;
+  $('.sheet button').focus();
+}
+let timer;
+function notify(message) {
+  clearTimeout(timer);
+  $('.toast').textContent=message;
+  $('.toast').hidden=false;
+  timer=setTimeout(()=>$('.toast').hidden=true,1900);
+}
+async function copyNumber(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    notify('已复制 '+value);
+  } catch {
+    sheet('长按号码即可复制',`<p class="num">${value}</p>`);
+  }
+}
+const actions={
+  all:()=>showList(),
+  back(){
+    if(view==='list') view='mine';
+    else if(view==='success') view='detail';
+    else view=origin;
+    render();
+  },
+  scenes:()=>sheet('交互原型 · 选择场景',`<p>全部为模拟数据，不会扣款或发货。选择场景会重置订单。</p>
+    <div class="sheet-options">${Object.entries(scenes).map(([key,[name]])=>
+      `<button class="pill" data-scene="${key}">${name}</button>`).join('')}</div>`),
+  filters:()=>sheet('订单分类',`<div class="sheet-options">${tabs.map((name,i)=>
+    `<button class="pill ${i===filter?'tinted':''}" data-filter="${i}">${name}</button>`).join('')}</div>`),
+  afterProgress:()=>sheet('售后进度 · 待审核', `<dl>${fact('售后单号',copy('DEMO-AS-1209'))}${fact('申请原因','包装破损')}${fact('申请数量','1 盒')}${fact('退款状态','尚未退款')}</dl>`),
+  afterApply:()=>sheet('申请售后','<p>模拟申请：请选择原因并填写说明，不会提交真实申请。</p><textarea placeholder="请描述问题"></textarea><button class="pill primary" data-action="afterSubmit">模拟提交</button>'),
+  afterSubmit:()=>{hideSheet();notify('模拟申请已记录')},
+  addresses:()=>notify('前往已有的收货地址页'),
+  identity:()=>notify('前往已有的进货资格与审核进度页'),
+  confirm:()=>sheet('已收到全部包裹吗？','<p>本单共 2 个包裹。请核对全部商品，确认后整单将标记为已收货。</p><div class="row"><button class="pill" data-action="dismiss">暂不确认</button><button class="pill primary" data-action="received">确认整单收货</button></div>'),
+  received(){
+    if(selected===2&&!received){received=true;render()}
+  },
+  review(){
+    stars=0;
+    sheet('评价本次订单',`<p>评价不会公开展示，提交后不可修改。</p>
+      <div class="rating">${[1,2,3,4,5].map(i=>`<button data-score="${i}" aria-label="${i} 星">☆</button>`).join('')}</div>
+      <textarea maxlength="200" placeholder="说说你的感受（选填）"></textarea>
+      <button class="pill primary" data-action="submit">提交评价</button>`);
+  },
+  submit(){
+    if(!stars) return notify('请先选择星级');
+    const o=current(selected);
+    if(o.filter!==4||evaluations.has(o.id)) return;
+    evaluations.set(o.id,{score:stars,comment:$('textarea').value.trim()});
+    render();
+  },
+  dismiss:hideSheet,
+  cancel:()=>sheet('要取消这笔订单吗？','<p>这笔演示订单尚未付款。模拟确认关闭后，将不能再付款。</p><div class="row"><button class="pill" data-action="dismiss">保留订单</button><button class="pill primary" data-action="close">模拟关闭成功</button></div>'),
+  close(){
+    if(selected===0&&phase==='unpaid'){phase='closed';render()}
+  },
+  pay(){
+    if(selected===0&&phase==='unpaid'){phase='checking';render()}
+  },
+  refresh:()=>notify('暂未收到付款结果，请稍后再查'),
+  verify(){
+    if(selected===0&&phase==='checking'){
+      phase='success'; view='success'; $('.toast').hidden=true; render();
+    }
+  },
+  details(){view='detail';render()}
+};
+document.addEventListener('click',event=>{
+  if(event.target===$('#veil')) return hideSheet();
+  $('.toast').hidden=true;
+  const button=event.target.closest('button');
+  if(!button) return;
+  const data=button.dataset;
+  if(data.score){
+    stars=Number(data.score);
+    document.querySelectorAll('[data-score]').forEach((item,i)=>item.textContent=i<stars?'★':'☆');
+  } else if(data.scene) demo(data.scene);
+  else if(data.filter!==undefined) showList(Number(data.filter));
+  else if(data.order!==undefined) {
+    origin=view; listOffset=view==='list'?$('main').scrollTop:0;
+    selected=Number(data.order); view='detail'; render();
+  } else if(data.copy) copyNumber(data.copy);
+  else if(data.action) actions[data.action]();
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')hideSheet()});
+$('.brand').innerHTML=`<span class="mark">${icon('bolt',23)}</span>CocoFlash`;
+render();
+</script>
+</body>
+</html>
